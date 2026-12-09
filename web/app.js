@@ -64,7 +64,7 @@
 
     const appVersionEl = document.getElementById('appVersion');
     const aboutVersionEl = document.getElementById('aboutVersion');
-    if (appVersionEl) appVersionEl.textContent = 'Версия ' + APP_VERSION;
+    if (appVersionEl) appVersionEl.textContent = 'Разработка и дизайн: Перешеин Роман';
     if (aboutVersionEl) aboutVersionEl.textContent = 'Версия ' + APP_VERSION;
 
     const downloadBtn = document.getElementById('downloadAndroid');
