@@ -71,6 +71,7 @@ a { color: var(--primary); }
 }
 .icon-btn:hover { background: rgba(255,255,255,.22); }
 .icon-btn img { width: 22px; height: 22px; }
+.icon-btn:active { background: rgba(255,255,255,.30); }
 
 .content {
   width: 100%; max-width: 980px; margin: 0 auto;
@@ -94,6 +95,8 @@ a { color: var(--primary); }
   display: inline-flex; align-items: center; justify-content: center;
 }
 .nav-btn:hover { background: #dff0ec; }
+.nav-btn:active, .nav-btn:focus-visible { background: #d9ede9; }
+.nav-btn:active { transform: scale(0.96); }
 .month-title-wrap { text-align: center; }
 .month-title { margin: 0; font-size: 1.35rem; color: var(--primary-dark); }
 .today-btn {
@@ -101,6 +104,7 @@ a { color: var(--primary); }
   font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: 8px;
 }
 .today-btn:hover { background: rgba(255,109,0,.08); }
+.today-btn:active { background: rgba(255,109,0,.16); }
 
 .weekdays {
   display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
@@ -188,6 +192,8 @@ a { color: var(--primary); }
   appearance: none; border: 0; border-radius: 10px; padding: 9px 12px;
   font-size: .88rem; font-weight: 600; cursor: pointer; text-decoration: none;
   display: inline-flex; align-items: center; justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, color .15s ease, transform .05s ease;
 }
 .link-btn { background: var(--primary); color: #fff; }
 .link-btn:hover { filter: brightness(0.95); }
