@@ -33,7 +33,7 @@
         android:shadowColor="#F2FFFFFF"
         android:shadowDx="0"
         android:shadowDy="1"
-        android:shadowRadius="4"
+        android:shadowRadius="6"
         android:text="@string/about_club_name"
         android:textAppearance="?attr/textAppearanceHeadline6"
         android:textColor="@color/text_primary" />
@@ -49,7 +49,7 @@
         android:shadowColor="#E6FFFFFF"
         android:shadowDx="0"
         android:shadowDy="1"
-        android:shadowRadius="3"
+        android:shadowRadius="5"
         android:text="Web-версия для iPhone и других устройств"
         android:textAppearance="?attr/textAppearanceBody2"
         android:textColor="@color/link" />
@@ -63,7 +63,7 @@
         android:shadowColor="#E6FFFFFF"
         android:shadowDx="0"
         android:shadowDy="1"
-        android:shadowRadius="3"
+        android:shadowRadius="5"
         android:text="@string/about_version"
         android:textAppearance="?attr/textAppearanceBody2"
         android:textColor="@color/text_secondary" />
@@ -78,7 +78,7 @@
         android:shadowColor="#E6FFFFFF"
         android:shadowDx="0"
         android:shadowDy="1"
-        android:shadowRadius="3"
+        android:shadowRadius="5"
         android:text="@string/about_developer"
         android:textAppearance="?attr/textAppearanceBody2"
         android:textColor="@color/text_secondary" />
