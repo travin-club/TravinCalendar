@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var eventsList: RecyclerView
     private lateinit var monthGrid: GridLayout
     private lateinit var calendarBg: ImageView
+    private lateinit var pageBg: ImageView
     private lateinit var monthHeader: TextView
     private lateinit var eventsTitleView: TextView
     private lateinit var eventsCountView: TextView
@@ -119,6 +120,7 @@ class MainActivity : AppCompatActivity() {
         eventsList = findViewById(R.id.eventsList)
         monthGrid = findViewById(R.id.monthGrid)
         calendarBg = findViewById(R.id.calendarBg)
+        pageBg = findViewById(R.id.pageBg)
         eventsTitleView = findViewById(R.id.eventsTitle)
         eventsCountView = findViewById(R.id.eventsCount)
 
@@ -253,6 +255,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** Строит сетку месяца: 42 ячейки 7×6, дни других месяцев — пустые. */
+    /** Фон всей страницы по сезону месяца календаря (календарь оставляет свой фон). */
+    private fun updatePageBg() {
+        val m = displayedMonth.get(Calendar.MONTH)
+        val res = when (m) {
+            11, 0, 1 -> R.drawable.page_bg_winter
+            2, 3, 4 -> R.drawable.page_bg_spring
+            5, 6, 7 -> R.drawable.page_bg_summer
+            else -> R.drawable.page_bg_autumn
+        }
+        pageBg.setImageResource(res)
+    }
+
     private fun updateCalendarBg() {
         val m = displayedMonth.get(Calendar.MONTH)
         val res = when (m) {
@@ -266,6 +280,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun buildMonthGrid() {
         updateCalendarBg()
+        updatePageBg()
         monthGrid.removeAllViews()
         val firstOfMonth = Calendar.getInstance().apply {
             clear()

@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
@@ -15,6 +16,17 @@ class AboutActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_about)
+
+        // Фон по сезону текущего месяца (как на главном экране)
+        val m = java.util.Calendar.getInstance().get(java.util.Calendar.MONTH)
+        val bgRes = when (m) {
+            11, 0, 1 -> R.drawable.page_bg_winter
+            2, 3, 4 -> R.drawable.page_bg_spring
+            5, 6, 7 -> R.drawable.page_bg_summer
+            else -> R.drawable.page_bg_autumn
+        }
+        findViewById<ImageView>(R.id.pageBg).setImageResource(bgRes)
+
         setSupportActionBar(findViewById(R.id.toolbar))
         supportActionBar?.apply {
             setDisplayHomeAsUpEnabled(true)
