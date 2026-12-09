@@ -59,7 +59,10 @@ class EventAdapter(
         holder.eventBg.post { applyRightCrop(holder.eventBg) }
         holder.eventBg.colorFilter = if (event.isPast) {
             ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
-        } else null
+        } else {
+            ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0.82f) })
+        }
+        holder.eventBg.alpha = if (event.isPast) 0.55f else 0.92f
         holder.typeBadge.text = event.type.label
         holder.cardBody.background = null
         // Текст бейджа — белый (заливки бейджей достаточно насыщенные для читаемости)
