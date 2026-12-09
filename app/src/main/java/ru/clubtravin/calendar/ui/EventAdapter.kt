@@ -50,7 +50,9 @@ class EventAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val event = events[position]
+        holder.eventBg.scaleType = ImageView.ScaleType.MATRIX
         holder.eventBg.setImageResource(cardImageRes(event.type))
+        holder.eventBg.post { applyRightCrop(holder.eventBg) }
         holder.eventBg.colorFilter = if (event.isPast) {
             ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
         } else null
@@ -97,6 +99,7 @@ class EventAdapter(
                 holder.expandButton.text = context.getString(
                     if (expanded) R.string.details_show else R.string.details_hide
                 )
+                holder.eventBg.post { applyRightCrop(holder.eventBg) }
             }
             holder.expandButton.setOnClickListener(toggle)
             holder.itemView.setOnClickListener { v ->
@@ -109,6 +112,23 @@ class EventAdapter(
         }
         // Кнопка-колокольчик — ставит напоминание
         holder.reminderBellButton.setOnClickListener { ReminderPicker.showWithPermission(context as Activity, event) }
+    }
+
+    /** Масштаб centerCrop с выравниванием по правому краю (как background-position: right center в web). */
+    private fun applyRightCrop(iv: ImageView) {
+        val d = iv.drawable ?: return
+        val vW = iv.width.toFloat()
+        val vH = iv.height.toFloat()
+        val dW = d.intrinsicWidth.toFloat()
+        val dH = d.intrinsicHeight.toFloat()
+        if (vW <= 0f || vH <= 0f || dW <= 0f || dH <= 0f) return
+        val scale = maxOf(vW / dW, vH / dH)
+        val dx = vW - dW * scale
+        val dy = (vH - dH * scale) / 2f
+        val m = android.graphics.Matrix()
+        m.setScale(scale, scale)
+        m.postTranslate(dx, dy)
+        iv.imageMatrix = m
     }
 
     private fun cardImageRes(type: ru.clubtravin.calendar.model.EventType): Int = when (type) {
