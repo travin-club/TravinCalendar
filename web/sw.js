@@ -1,6 +1,6 @@
 /* Simple service worker for Travin Calendar web app.
  * Caches app shell; network-first for CSV data. */
-const CACHE = 'travin-calendar-v36';
+const CACHE = 'travin-calendar-v37';
 const SHELL = [
   './',
   './index.html',
@@ -14,6 +14,10 @@ const SHELL = [
   './backgrounds/bg-autumn.png',
   './backgrounds/bg-winter.png',
   './backgrounds/bg-spring.png',
+  './backgrounds-mobile/bg-summer.png',
+  './backgrounds-mobile/bg-autumn.png',
+  './backgrounds-mobile/bg-winter.png',
+  './backgrounds-mobile/bg-spring.png',
   './cards/card-club.png',
   './cards/card-water.png',
   './cards/card-hiking.png',

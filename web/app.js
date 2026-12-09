@@ -30,12 +30,26 @@
     PROCH: './cards/card-other.png',
   };
 
-  const SEASON_IMAGES = {
+  const SEASON_IMAGES_PC = {
     winter: './backgrounds/bg-winter.png',
     spring: './backgrounds/bg-spring.png',
     summer: './backgrounds/bg-summer.png',
     autumn: './backgrounds/bg-autumn.png',
   };
+  const SEASON_IMAGES_PHONE = {
+    winter: './backgrounds-mobile/bg-winter.png',
+    spring: './backgrounds-mobile/bg-spring.png',
+    summer: './backgrounds-mobile/bg-summer.png',
+    autumn: './backgrounds-mobile/bg-autumn.png',
+  };
+  function isPhone() {
+    return /Android|iPhone|iPod/i.test(navigator.userAgent) || window.innerWidth <= 768;
+  }
+  function applyPageBackground() {
+    const m = state.monthDate.getMonth();
+    const imgs = isPhone() ? SEASON_IMAGES_PHONE : SEASON_IMAGES_PC;
+    document.body.style.backgroundImage = `url("${imgs[seasonForMonth(m)]}")`;
+  }
   function seasonForMonth(m) {
     if (m === 11 || m <= 1) return 'winter';
     if (m <= 4) return 'spring';
@@ -71,6 +85,7 @@
     document.getElementById('todayBtn').addEventListener('click', goToday);
     setupSwipe(monthGrid);
     setupAbout();
+    window.addEventListener('resize', applyPageBackground);
     renderCalendar();
     renderEvents();
     loadEvents();
@@ -331,7 +346,7 @@
     const m = state.monthDate.getMonth();
     monthTitle.textContent = MONTH_NAMES[m] + ' ' + y;
 
-    document.body.style.backgroundImage = `url("${SEASON_IMAGES[seasonForMonth(m)]}")`;
+    applyPageBackground();
 
     const first = new Date(y, m, 1);
     const offset = WEEKDAY_MON0(first); // 0..6
