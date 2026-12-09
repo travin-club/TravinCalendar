@@ -10,6 +10,7 @@
 
     <color name="text_primary">#212121</color>
     <color name="text_secondary">#616161</color>
+    <color name="link">#1565c0</color>
     <color name="day_past">#a0a0a0</color>
     <color name="background">#fafafa</color>
     <color name="card">#ffffff</color>

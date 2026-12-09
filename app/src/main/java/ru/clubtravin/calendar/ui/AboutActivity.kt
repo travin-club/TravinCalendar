@@ -29,6 +29,7 @@ class AboutActivity : AppCompatActivity() {
 
         val webVersionText = findViewById<TextView>(R.id.webVersionText)
         webVersionText.text = "Web-версия для iPhone и других устройств"
+        webVersionText.paintFlags = webVersionText.paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
         webVersionText.isClickable = true
         webVersionText.setOnClickListener {
             startActivity(
