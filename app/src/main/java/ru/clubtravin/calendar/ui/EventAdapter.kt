@@ -52,6 +52,10 @@ class EventAdapter(
         val event = events[position]
         holder.eventBg.scaleType = ImageView.ScaleType.MATRIX
         holder.eventBg.setImageResource(cardImageRes(event.type))
+        if (holder.eventBg.getTag(R.id.eventBg) != true) {
+            holder.eventBg.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> applyRightCrop(v as ImageView) }
+            holder.eventBg.setTag(R.id.eventBg, true)
+        }
         holder.eventBg.post { applyRightCrop(holder.eventBg) }
         holder.eventBg.colorFilter = if (event.isPast) {
             ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
