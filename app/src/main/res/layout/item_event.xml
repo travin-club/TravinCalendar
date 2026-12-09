@@ -8,27 +8,39 @@
     app:cardCornerRadius="@dimen/card_corner"
     app:cardElevation="4dp">
 
-    <FrameLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
             <ImageView
                 android:id="@+id/eventBg"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop" />
+                android:layout_height="0dp"
+                android:scaleType="centerCrop"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/event_bg_overlay" />
+                android:layout_height="0dp"
+                android:background="@drawable/event_bg_overlay"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
         <LinearLayout
             android:id="@+id/eventCardBody"
             android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/card_padding">
+        android:padding="@dimen/card_padding"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <!-- Строка сверху: тип (значок) слева, зелёная плашка «ЗАВЕРШЕНО» рядом с колокольчиком, колокольчик справа -->
         <LinearLayout
@@ -141,5 +153,5 @@
             app:backgroundTint="#BFECEFF1"
             app:cornerRadius="10dp" />
                 </LinearLayout>
-        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
