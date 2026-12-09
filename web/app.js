@@ -71,7 +71,7 @@
     if (downloadBtn) {
       downloadBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        window.open('https://github.com/travin-club/TravinCalendar/releases/download/v1.3.5/TravinCalendar-v1.3.5-2026-12-09.apk', '_blank', 'noopener');
+        window.open('https://github.com/travin-club/TravinCalendar/releases/download/v1.3.6/TravinCalendar-v1.3.6-2026-12-09.apk', '_blank', 'noopener');
       });
     }
   }
