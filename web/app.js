@@ -5,7 +5,7 @@
   const TABLE_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSUK9uq3eph5xcVw4J4rjVNBi-abYfkSRTv1sJzjz4YNQG3wL8IsQl48uCr4JWmXle9eCZG9gf_CKoI/pub?output=csv';
   // Fallback for browsers where direct CORS fetch is blocked
   const CORS_FALLBACK = 'https://corsproxy.io/?url=';
-  const APP_VERSION = '1.3.4';
+  const APP_VERSION = '1.3.5';
 
   const TYPE_MAP = [
     { key: 'CLUB',       label: 'Событие клуба',      color: '#E53935', keywords: ['собрание', 'форум', 'клуб'] },
