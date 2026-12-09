@@ -30,6 +30,19 @@
     PROCH: './cards/card-other.png',
   };
 
+  const SEASON_IMAGES = {
+    winter: './icons/calendar_bg-winter.png',
+    spring: './icons/calendar_bg-spring.png',
+    summer: './icons/calendar_bg-summer.png',
+    autumn: './icons/calendar_bg-autumn.png',
+  };
+  function seasonForMonth(m) {
+    if (m === 11 || m <= 1) return 'winter';
+    if (m <= 4) return 'spring';
+    if (m <= 7) return 'summer';
+    return 'autumn';
+  }
+
   const MONTH_NAMES = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
   const WEEKDAY_MON0 = (d) => (d.getDay() + 6) % 7; // Monday=0
 
@@ -317,6 +330,11 @@
     const y = state.monthDate.getFullYear();
     const m = state.monthDate.getMonth();
     monthTitle.textContent = MONTH_NAMES[m] + ' ' + y;
+
+    const calendarCard = document.querySelector('.calendar-card');
+    if (calendarCard) {
+      calendarCard.style.backgroundImage = `url("${SEASON_IMAGES[seasonForMonth(m)]}")`;
+    }
 
     const first = new Date(y, m, 1);
     const offset = WEEKDAY_MON0(first); // 0..6
