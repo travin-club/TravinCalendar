@@ -91,6 +91,7 @@
                 android:orientation="vertical">
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/calendarCard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/margin_medium"
@@ -98,6 +99,21 @@
                     app:cardBackgroundColor="@color/card"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="2dp">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:id="@+id/calendarBg"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/calendar_bg_overlay" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -182,6 +198,7 @@
                             android:columnCount="7"
                             android:rowCount="6" />
                     </LinearLayout>
+                    </FrameLayout>
                 </com.google.android.material.card.MaterialCardView>
 
                 <LinearLayout

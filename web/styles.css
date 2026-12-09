@@ -104,11 +104,11 @@ a { color: var(--primary); }
 }
 .nav-btn {
   width: 44px; height: 44px; border: 0; border-radius: 12px; cursor: pointer;
-  background: #eef7f5; color: var(--primary-dark); font-size: 2rem; line-height: 1;
+  background: rgba(238, 247, 245, 0.75); color: var(--primary-dark); font-size: 2rem; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center;
 }
-.nav-btn:hover { background: #dff0ec; }
-.nav-btn:active, .nav-btn:focus-visible { background: #d9ede9; }
+.nav-btn:hover { background: rgba(223, 240, 236, 0.75); }
+.nav-btn:active, .nav-btn:focus-visible { background: rgba(217, 237, 233, 0.75); }
 .nav-btn:active { transform: scale(0.96); }
 .month-title-wrap { text-align: center; }
 .month-title { margin: 0; font-size: 1.35rem; color: var(--primary-dark); }
@@ -244,8 +244,8 @@ a { color: var(--primary); }
 }
 .link-btn { background: var(--primary); color: #fff; }
 .link-btn:hover { filter: brightness(0.95); }
-.expand-btn, .btn { background: #eceff1; color: #37474f; }
-.expand-btn:hover, .btn:hover { background: #dfe5e8; }
+.expand-btn, .btn { background: rgba(236, 239, 241, 0.75); color: #37474f; }
+.expand-btn:hover, .btn:hover { background: rgba(223, 229, 232, 0.75); }
 
 .empty-state {
   padding: 28px 16px; text-align: center; color: var(--text-muted);

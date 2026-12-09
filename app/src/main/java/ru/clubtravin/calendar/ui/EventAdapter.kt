@@ -4,9 +4,12 @@ import android.app.Activity
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -28,7 +31,9 @@ class EventAdapter(
 ) : RecyclerView.Adapter<EventAdapter.ViewHolder>() {
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val eventBg: ImageView = itemView.findViewById(R.id.eventBg)
         val cardBody: LinearLayout = itemView.findViewById(R.id.eventCardBody)
+
         val typeBadge: TextView = itemView.findViewById(R.id.typeBadge)
         val doneBadge: TextView = itemView.findViewById(R.id.doneBadge)
         val eventTitle: TextView = itemView.findViewById(R.id.eventTitle)
@@ -45,6 +50,10 @@ class EventAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val event = events[position]
+        holder.eventBg.setImageResource(cardImageRes(event.type))
+        holder.eventBg.colorFilter = if (event.isPast) {
+            ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
+        } else null
         holder.typeBadge.text = event.type.label
         holder.cardBody.background = null
         // Текст бейджа — белый (заливки бейджей достаточно насыщенные для читаемости)
@@ -100,6 +109,17 @@ class EventAdapter(
         }
         // Кнопка-колокольчик — ставит напоминание
         holder.reminderBellButton.setOnClickListener { ReminderPicker.showWithPermission(context as Activity, event) }
+    }
+
+    private fun cardImageRes(type: ru.clubtravin.calendar.model.EventType): Int = when (type) {
+        ru.clubtravin.calendar.model.EventType.CLUB -> R.drawable.card_club
+        ru.clubtravin.calendar.model.EventType.VODA -> R.drawable.card_water
+        ru.clubtravin.calendar.model.EventType.HIKING -> R.drawable.card_hiking
+        ru.clubtravin.calendar.model.EventType.SKI -> R.drawable.card_ski
+        ru.clubtravin.calendar.model.EventType.ATTEST -> R.drawable.card_attest
+        ru.clubtravin.calendar.model.EventType.LEKTSIYA -> R.drawable.card_lecture
+        ru.clubtravin.calendar.model.EventType.TURSECTION -> R.drawable.card_tursection
+        ru.clubtravin.calendar.model.EventType.PROCH -> R.drawable.card_other
     }
 
     /** Краткое описание: первая строка полного описания или место, если оно есть. */

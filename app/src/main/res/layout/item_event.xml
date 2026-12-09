@@ -8,9 +8,24 @@
     app:cardCornerRadius="@dimen/card_corner"
     app:cardElevation="4dp">
 
-    <LinearLayout
-        android:id="@+id/eventCardBody"
+    <FrameLayout
         android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/eventBg"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/event_bg_overlay" />
+
+        <LinearLayout
+            android:id="@+id/eventCardBody"
+            android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="@dimen/card_padding">
@@ -123,7 +138,8 @@
             android:textColor="#37474F"
             android:textSize="13sp"
             android:visibility="gone"
-            app:backgroundTint="#ECEFF1"
+            app:backgroundTint="#BFECEFF1"
             app:cornerRadius="10dp" />
-    </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>

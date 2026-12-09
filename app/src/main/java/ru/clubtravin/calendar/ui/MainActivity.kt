@@ -14,6 +14,7 @@ import android.view.GestureDetector
 import android.view.Gravity
 import android.view.MotionEvent
 import android.widget.GridLayout
+import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
@@ -39,6 +40,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var swipeRefresh: SwipeRefreshLayout
     private lateinit var eventsList: RecyclerView
     private lateinit var monthGrid: GridLayout
+    private lateinit var calendarBg: ImageView
     private lateinit var monthHeader: TextView
     private lateinit var eventsTitleView: TextView
     private lateinit var eventsCountView: TextView
@@ -116,6 +118,7 @@ class MainActivity : AppCompatActivity() {
         swipeRefresh = findViewById(R.id.swipeRefresh)
         eventsList = findViewById(R.id.eventsList)
         monthGrid = findViewById(R.id.monthGrid)
+        calendarBg = findViewById(R.id.calendarBg)
         eventsTitleView = findViewById(R.id.eventsTitle)
         eventsCountView = findViewById(R.id.eventsCount)
 
@@ -250,7 +253,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** Строит сетку месяца: 42 ячейки 7×6, дни других месяцев — пустые. */
+    private fun updateCalendarBg() {
+        val m = displayedMonth.get(Calendar.MONTH)
+        val res = when (m) {
+            11, 0, 1 -> R.drawable.calendar_bg_winter
+            2, 3, 4 -> R.drawable.calendar_bg_spring
+            5, 6, 7 -> R.drawable.calendar_bg_summer
+            else -> R.drawable.calendar_bg_autumn
+        }
+        calendarBg.setImageResource(res)
+    }
+
     private fun buildMonthGrid() {
+        updateCalendarBg()
         monthGrid.removeAllViews()
         val firstOfMonth = Calendar.getInstance().apply {
             clear()
