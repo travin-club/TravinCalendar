@@ -175,7 +175,7 @@ a { color: var(--primary); }
   inset: 0;
   z-index: 0;
   background-size: cover;
-  background-position: center 22%;
+  background-position: right center;
   pointer-events: none;
 }
 .event-card .event-bg::after {
