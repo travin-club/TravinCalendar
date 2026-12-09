@@ -95,7 +95,7 @@ a { color: var(--primary); }
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(255,255,255,0.86);
+  background: rgba(255,255,255,0.5);
 }
 .calendar-card > * { position: relative; z-index: 1; }
 .month-nav {
