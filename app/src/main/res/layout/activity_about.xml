@@ -26,6 +26,18 @@
         android:textColor="@color/text_primary" />
 
     <TextView
+        android:id="@+id/webVersionText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_medium"
+        android:layout_marginEnd="@dimen/margin_medium"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:text="Web-версия для iPhone и других устройств"
+        android:textAppearance="?attr/textAppearanceBody2"
+        android:textColor="@color/text_secondary" />
+
+    <TextView
         android:id="@+id/appVersion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

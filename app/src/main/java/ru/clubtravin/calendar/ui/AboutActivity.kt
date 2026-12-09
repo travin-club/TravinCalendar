@@ -3,10 +3,6 @@ package ru.clubtravin.calendar.ui
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.text.SpannableStringBuilder
-import android.text.Spanned
-import android.text.method.LinkMovementMethod
-import android.text.util.Linkify
 import android.view.MenuItem
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -32,12 +28,16 @@ class AboutActivity : AppCompatActivity() {
         }
 
         val webVersionText = findViewById<TextView>(R.id.webVersionText)
-        val text = "Web-версия для iPhone и других устройств\nhttps://travin-club.github.io/"
-        val spannable = SpannableStringBuilder(text)
-        val urlSpan = Linkify.addLinks(spannable, Linkify.WEB_URLS)
-        spannable.setSpan(urlSpan, text.length - "https://travin-club.github.io/".length, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        webVersionText.text = spannable
-        webVersionText.movementMethod = LinkMovementMethod.getInstance()
+        webVersionText.text = "Web-версия для iPhone и других устройств"
+        webVersionText.isClickable = true
+        webVersionText.setOnClickListener {
+            startActivity(
+                android.content.Intent(
+                    android.content.Intent.ACTION_VIEW,
+                    android.net.Uri.parse("https://travin-club.github.io/")
+                )
+            )
+        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean =
