@@ -29,7 +29,10 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
   color: var(--text);
   line-height: 1.45;
 }
@@ -88,14 +91,9 @@ a { color: var(--primary); }
   position: relative;
   overflow: hidden;
   padding: 14px;
-  background-size: cover;
-  background-position: center 30%;
-}
-.calendar-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
 }
 .calendar-card > * { position: relative; z-index: 1; }
 .month-nav {

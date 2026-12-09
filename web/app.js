@@ -31,10 +31,10 @@
   };
 
   const SEASON_IMAGES = {
-    winter: './icons/calendar_bg-winter.png',
-    spring: './icons/calendar_bg-spring.png',
-    summer: './icons/calendar_bg-summer.png',
-    autumn: './icons/calendar_bg-autumn.png',
+    winter: './backgrounds/bg-winter.png',
+    spring: './backgrounds/bg-spring.png',
+    summer: './backgrounds/bg-summer.png',
+    autumn: './backgrounds/bg-autumn.png',
   };
   function seasonForMonth(m) {
     if (m === 11 || m <= 1) return 'winter';
@@ -331,10 +331,7 @@
     const m = state.monthDate.getMonth();
     monthTitle.textContent = MONTH_NAMES[m] + ' ' + y;
 
-    const calendarCard = document.querySelector('.calendar-card');
-    if (calendarCard) {
-      calendarCard.style.backgroundImage = `url("${SEASON_IMAGES[seasonForMonth(m)]}")`;
-    }
+    document.body.style.backgroundImage = `url("${SEASON_IMAGES[seasonForMonth(m)]}")`;
 
     const first = new Date(y, m, 1);
     const offset = WEEKDAY_MON0(first); // 0..6
