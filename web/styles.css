@@ -164,8 +164,42 @@ a { color: var(--primary); }
 .status:empty { display: none; }
 
 .events-list { display: grid; gap: 12px; }
-.event-card { padding: 14px; }
+.event-card {
+  position: relative;
+  overflow: hidden;
+  padding: 14px;
+  background: #fff;
+}
+.event-card .event-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center 22%;
+  pointer-events: none;
+}
+.event-card .event-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.06) 0%,
+    rgba(255,255,255,0.22) 38%,
+    rgba(255,255,255,0.66) 58%,
+    rgba(255,255,255,0.90) 78%,
+    rgba(255,255,255,0.95) 100%);
+}
+.event-card > *:not(.event-bg) { position: relative; z-index: 1; }
 .event-card.is-past { background: var(--card-past); }
+.event-card.is-past .event-bg { filter: grayscale(.6) opacity(.55); }
+.event-card.is-past .event-bg::after {
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.22) 0%,
+    rgba(255,255,255,0.34) 38%,
+    rgba(255,255,255,0.74) 58%,
+    rgba(255,255,255,0.90) 78%,
+    rgba(255,255,255,0.95) 100%);
+}
 .event-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .type-badge, .done-badge {
   display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px;
@@ -178,10 +212,10 @@ a { color: var(--primary); }
   display: inline-flex; align-items: center; justify-content: center;
 }
 .reminder-btn:hover { background: rgba(255,109,0,.08); }
-.event-title { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; }
-.event-meta { display: grid; gap: 2px; color: var(--text-muted); font-size: .92rem; margin-bottom: 8px; }
+.event-title { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; text-shadow: 0 1px 6px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9); }
+.event-meta { display: grid; gap: 2px; color: var(--text-muted); font-size: .92rem; margin-bottom: 8px; text-shadow: 0 1px 4px rgba(255,255,255,.85); }
 .event-location:empty, .event-short:empty { display: none; }
-.event-short { margin: 0; color: #424242; font-size: .94rem; }
+.event-short { margin: 0; color: #424242; font-size: .94rem; text-shadow: 0 1px 4px rgba(255,255,255,.85); }
 .event-full {
   margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,.08);
   color: #424242; font-size: .94rem; white-space: pre-wrap;

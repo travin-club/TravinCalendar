@@ -19,6 +19,17 @@
   ];
   const DEFAULT_TYPE = TYPE_MAP.find(t => t.key === 'CLUB');
 
+  const CARD_IMAGES = {
+    CLUB: './cards/card-club.png',
+    VODA: './cards/card-water.png',
+    HIKING: './cards/card-hiking.png',
+    SKI: './cards/card-ski.png',
+    ATTEST: './cards/card-attest.png',
+    LEKTSIYA: './cards/card-lecture.png',
+    TURSECTION: './cards/card-tursection.png',
+    PROCH: './cards/card-other.png',
+  };
+
   const MONTH_NAMES = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
   const WEEKDAY_MON0 = (d) => (d.getDay() + 6) % 7; // Monday=0
 
@@ -417,6 +428,12 @@
     const node = tpl.content.firstElementChild.cloneNode(true);
     const isPast = isEventPast(ev, now);
     if (isPast) node.classList.add('is-past');
+
+    const bg = document.createElement('div');
+    bg.className = 'event-bg';
+    const bgImg = CARD_IMAGES[ev.type.key] || CARD_IMAGES.CLUB;
+    bg.style.backgroundImage = `url("${bgImg}")`;
+    node.insertBefore(bg, node.firstChild);
 
     const badge = node.querySelector('.type-badge');
     badge.textContent = ev.type.label;
