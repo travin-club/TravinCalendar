@@ -6,8 +6,11 @@ import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.MenuItem
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -37,6 +40,17 @@ class RemindersActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_reminders)
+
+        // Фон по сезону текущего месяца (как на главном экране)
+        val m = Calendar.getInstance().get(Calendar.MONTH)
+        val bgRes = when (m) {
+            11, 0, 1 -> R.drawable.page_bg_winter
+            2, 3, 4 -> R.drawable.page_bg_spring
+            5, 6, 7 -> R.drawable.page_bg_summer
+            else -> R.drawable.page_bg_autumn
+        }
+        findViewById<ImageView>(R.id.pageBg).setImageResource(bgRes)
+
         val toolbar: MaterialToolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -139,7 +153,36 @@ class RemindersActivity : AppCompatActivity() {
             remindersById = reminders
         }
 
+        /** Масштаб centerCrop с выравниванием по правому краю (как на главной странице). */
+        private fun applyRightCrop(iv: ImageView) {
+            val d = iv.drawable ?: return
+            val vW = iv.width.toFloat()
+            val vH = iv.height.toFloat()
+            val dW = d.intrinsicWidth.toFloat()
+            val dH = d.intrinsicHeight.toFloat()
+            if (vW <= 0f || vH <= 0f || dW <= 0f || dH <= 0f) return
+            val scale = maxOf(vW / dW, vH / dH)
+            val dx = vW - dW * scale
+            val dy = (vH - dH * scale) / 2f
+            val m = android.graphics.Matrix()
+            m.setScale(scale, scale)
+            m.postTranslate(dx, dy)
+            iv.imageMatrix = m
+        }
+
+        private fun cardImageRes(type: ru.clubtravin.calendar.model.EventType): Int = when (type) {
+            ru.clubtravin.calendar.model.EventType.CLUB -> R.drawable.card_club
+            ru.clubtravin.calendar.model.EventType.VODA -> R.drawable.card_water
+            ru.clubtravin.calendar.model.EventType.HIKING -> R.drawable.card_hiking
+            ru.clubtravin.calendar.model.EventType.SKI -> R.drawable.card_ski
+            ru.clubtravin.calendar.model.EventType.ATTEST -> R.drawable.card_attest
+            ru.clubtravin.calendar.model.EventType.LEKTSIYA -> R.drawable.card_lecture
+            ru.clubtravin.calendar.model.EventType.TURSECTION -> R.drawable.card_tursection
+            ru.clubtravin.calendar.model.EventType.PROCH -> R.drawable.card_other
+        }
+
         class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+            val reminderBg: ImageView = itemView.findViewById(R.id.reminderBg)
             val eventTitle: TextView = itemView.findViewById(R.id.eventTitle)
             val eventDate: TextView = itemView.findViewById(R.id.eventDate)
             val eventStartTime: TextView = itemView.findViewById(R.id.eventStartTime)
@@ -152,6 +195,19 @@ class RemindersActivity : AppCompatActivity() {
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val event = items[position]
+            holder.reminderBg.scaleType = ImageView.ScaleType.MATRIX
+            holder.reminderBg.setImageResource(cardImageRes(event.type))
+            if (holder.reminderBg.getTag(R.id.reminderBg) != true) {
+                holder.reminderBg.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> applyRightCrop(v as ImageView) }
+                holder.reminderBg.setTag(R.id.reminderBg, true)
+            }
+            holder.reminderBg.post { applyRightCrop(holder.reminderBg) }
+            holder.reminderBg.colorFilter = if (event.isPast) {
+                ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
+            } else {
+                ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0.82f) })
+            }
+            holder.reminderBg.alpha = if (event.isPast) 0.55f else 0.92f
             holder.eventTitle.text = event.title
             val entry = remindersById[event.id]
             holder.eventDate.text = DateFormatter.dateShort(event.startMillis)
