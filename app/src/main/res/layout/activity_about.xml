@@ -54,53 +54,61 @@
         </FrameLayout>
     </com.google.android.material.appbar.MaterialToolbar>
 
-    <LinearLayout
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/margin_medium"
         android:layout_marginEnd="@dimen/margin_medium"
-        android:layout_marginTop="16dp"
-        android:orientation="vertical">
+        android:layout_marginTop="8dp"
+        app:cardBackgroundColor="#ECEFF1"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="2dp">
 
-        <TextView
-            android:id="@+id/webVersionText"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:shadowColor="#F2FFFFFF"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="4"
-            android:text="Web-версия для iPhone и других устройств: нажмите сюда"
-            android:textColor="@color/primary_dark"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <TextView
-            android:id="@+id/appVersion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
-            android:shadowColor="#F2FFFFFF"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="4"
-            android:text="@string/about_version"
-            android:textColor="@color/text_primary"
-            android:textSize="15sp" />
+            <TextView
+                android:id="@+id/webVersionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:shadowColor="#F2FFFFFF"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:text="Web-версия для iPhone и других устройств: нажмите сюда"
+                android:textColor="#0000EE"
+                android:textSize="15sp" />
 
-        <TextView
-            android:id="@+id/developerText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
-            android:shadowColor="#F2FFFFFF"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="4"
-            android:text="@string/about_developer"
-            android:textColor="@color/text_primary"
-            android:textSize="15sp" />
-    </LinearLayout>
+            <TextView
+                android:id="@+id/appVersion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"
+                android:shadowColor="#F2FFFFFF"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:text="@string/about_version"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/developerText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"
+                android:shadowColor="#F2FFFFFF"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:text="@string/about_developer"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/checkUpdatesButton"
