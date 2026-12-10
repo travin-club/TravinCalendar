@@ -53,31 +53,36 @@
                 android:shadowRadius="4"
                 android:textAppearance="?attr/textAppearanceBody1"
                 android:textSize="@dimen/text_title"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:textColor="@color/text_primary" />
 
             <TextView
                 android:id="@+id/eventDate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_small"
-                android:shadowColor="#E6FFFFFF"
+                android:shadowColor="#F2FFFFFF"
                 android:shadowDx="0"
                 android:shadowDy="1"
-                android:shadowRadius="3"
+                android:shadowRadius="4"
                 android:textAppearance="?attr/textAppearanceBody2"
-                android:textColor="@color/text_secondary" />
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/eventStartTime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_small"
-                android:shadowColor="#E6FFFFFF"
+                android:shadowColor="#F2FFFFFF"
                 android:shadowDx="0"
                 android:shadowDy="1"
-                android:shadowRadius="3"
+                android:shadowRadius="4"
                 android:textAppearance="?attr/textAppearanceBody2"
-                android:textColor="@color/text_secondary" />
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
             <!-- Время напоминания — слева, «Удалить» — в крайний правый угол -->
             <LinearLayout
@@ -92,12 +97,13 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:shadowColor="#E6FFFFFF"
+                    android:shadowColor="#F2FFFFFF"
                     android:shadowDx="0"
                     android:shadowDy="1"
-                    android:shadowRadius="3"
+                    android:shadowRadius="4"
                     android:textAppearance="?attr/textAppearanceBody2"
-                    android:textColor="@color/primary" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/deleteReminder"

@@ -22,10 +22,39 @@
         android:layout_height="?attr/actionBarSize"
         android:layout_margin="8dp"
         android:background="@drawable/toolbar_bg"
-        app:title="@string/my_reminders"
-        app:titleCentered="true"
-        app:titleTextAppearance="@style/ToolbarTitle"
-        app:navigationIconTint="@color/primary_dark" />
+        app:contentInsetStart="8dp"
+        app:contentInsetEnd="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/backButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="10dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_chevron_left"
+                android:tint="@color/primary_dark" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:shadowColor="#F2FFFFFF"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:text="@string/my_reminders"
+                android:textColor="@color/primary_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
 
     <TextView
         android:id="@+id/emptyText"

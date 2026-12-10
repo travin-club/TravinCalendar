@@ -3,7 +3,6 @@ package ru.clubtravin.calendar.ui
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.MenuItem
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -27,11 +26,7 @@ class AboutActivity : AppCompatActivity() {
         }
         findViewById<ImageView>(R.id.pageBg).setImageResource(bgRes)
 
-        setSupportActionBar(findViewById(R.id.toolbar))
-        supportActionBar?.apply {
-            setDisplayHomeAsUpEnabled(true)
-            title = getString(R.string.about_app)
-        }
+        findViewById<android.view.View>(R.id.backButton).setOnClickListener { finish() }
 
         findViewById<android.view.View>(R.id.checkUpdatesButton).setOnClickListener {
             ru.clubtravin.calendar.api.UpdateChecker.checkManual(this) { info ->
@@ -52,14 +47,6 @@ class AboutActivity : AppCompatActivity() {
             )
         }
     }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean =
-        if (item.itemId == android.R.id.home) {
-            finish()
-            true
-        } else {
-            super.onOptionsItemSelected(item)
-        }
 
     companion object {
         fun intent(context: Context): Intent = Intent(context, AboutActivity::class.java)

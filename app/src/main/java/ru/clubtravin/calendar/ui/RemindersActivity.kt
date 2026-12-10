@@ -5,7 +5,6 @@ import android.app.TimePickerDialog
 import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.MenuItem
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.view.View
@@ -15,7 +14,6 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.appbar.MaterialToolbar
 import java.util.Calendar
 import ru.clubtravin.calendar.R
 import ru.clubtravin.calendar.api.GoogleSheetsClient
@@ -51,10 +49,7 @@ class RemindersActivity : AppCompatActivity() {
         }
         findViewById<ImageView>(R.id.pageBg).setImageResource(bgRes)
 
-        val toolbar: MaterialToolbar = findViewById(R.id.toolbar)
-        setSupportActionBar(toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.title = getString(R.string.my_reminders)
+        findViewById<android.view.View>(R.id.backButton).setOnClickListener { finish() }
 
         remindersList = findViewById(R.id.remindersList)
         emptyText = findViewById(R.id.emptyText)
@@ -68,14 +63,6 @@ class RemindersActivity : AppCompatActivity() {
         super.onResume()
         loadReminders()
     }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean =
-        if (item.itemId == android.R.id.home) {
-            finish()
-            true
-        } else {
-            super.onOptionsItemSelected(item)
-        }
 
     private fun updateEmptyState() {
         emptyText.visibility = if (adapter.itemCount == 0) View.VISIBLE else View.GONE
