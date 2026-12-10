@@ -100,7 +100,8 @@
             android:shadowDy="1"
             android:shadowRadius="8"
             android:textAppearance="?attr/textAppearanceBody1"
-            android:textSize="@dimen/text_title" />
+            android:textSize="@dimen/text_title"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/eventDate"

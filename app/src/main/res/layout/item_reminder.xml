@@ -53,6 +53,7 @@
                 android:shadowRadius="8"
                 android:textAppearance="?attr/textAppearanceBody1"
                 android:textSize="@dimen/text_title"
+                android:textStyle="bold"
                 android:textColor="@color/text_primary" />
 
             <TextView
