@@ -28,20 +28,6 @@
         app:navigationIconTint="@color/primary_dark" />
 
     <TextView
-        android:id="@+id/appName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="@dimen/margin_medium"
-        android:gravity="center"
-        android:shadowColor="#F2FFFFFF"
-        android:shadowDx="0"
-        android:shadowDy="1"
-        android:shadowRadius="6"
-        android:text="@string/about_club_name"
-        android:textAppearance="?attr/textAppearanceHeadline6"
-        android:textColor="@color/text_primary" />
-
-    <TextView
         android:id="@+id/webVersionText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -96,12 +82,16 @@
         android:minWidth="0dp"
         android:paddingHorizontal="20dp"
         android:paddingVertical="10dp"
+        android:shadowColor="#F2FFFFFF"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="4"
         android:text="@string/update_check"
         android:textAllCaps="false"
-        android:textColor="@android:color/white"
+        android:textColor="@color/primary_dark"
         android:textSize="14sp"
         android:textStyle="bold"
-        app:backgroundTint="@color/primary"
-        app:cornerRadius="10dp" />
+        android:background="@drawable/toolbar_bg"
+        app:backgroundTint="#FFFFFFFF" />
     </LinearLayout>
 </FrameLayout>
