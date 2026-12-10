@@ -292,7 +292,8 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="104dp"
             android:orientation="vertical"
             android:background="@drawable/toolbar_bg"
             android:padding="8dp"
@@ -302,6 +303,7 @@
                 android:id="@+id/menuItemReminders"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:gravity="center"
                 android:paddingHorizontal="20dp"
                 android:paddingVertical="14dp"
                 android:shadowColor="#F2FFFFFF"
@@ -323,7 +325,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:paddingHorizontal="20dp"
                 android:paddingVertical="6dp">
 
@@ -357,6 +359,7 @@
                 android:id="@+id/menuItemAbout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:gravity="center"
                 android:paddingHorizontal="20dp"
                 android:paddingVertical="14dp"
                 android:shadowColor="#F2FFFFFF"
