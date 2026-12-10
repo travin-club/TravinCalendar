@@ -23,7 +23,8 @@
         android:layout_margin="8dp"
         android:background="@drawable/toolbar_bg"
         app:contentInsetStart="12dp"
-        app:contentInsetStartWithNavigation="0dp">
+        app:contentInsetStartWithNavigation="0dp"
+        app:contentInsetEnd="12dp">
 
         <LinearLayout
             android:layout_width="match_parent"
