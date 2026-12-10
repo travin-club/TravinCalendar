@@ -290,18 +290,17 @@
         android:visibility="gone">
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="320dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal|top"
             android:layout_marginTop="104dp"
             android:orientation="vertical"
-            android:background="@drawable/toolbar_bg"
-            android:padding="8dp"
-            android:minWidth="260dp">
+            android:background="@drawable/menu_bg"
+            android:padding="8dp">
 
             <TextView
                 android:id="@+id/menuItemReminders"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:paddingHorizontal="20dp"
@@ -320,35 +319,21 @@
                 android:layout_height="1dp"
                 android:background="#33FFFFFF" />
 
-            <LinearLayout
+            <TextView
                 android:id="@+id/menuItemVk"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center"
                 android:paddingHorizontal="20dp"
-                android:paddingVertical="6dp">
-
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:contentDescription="@string/my_we"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/vk_icon" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:shadowColor="#F2FFFFFF"
-                    android:shadowDx="0"
-                    android:shadowDy="1"
-                    android:shadowRadius="4"
-                    android:text="@string/my_we"
-                    android:textColor="@color/primary_dark"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:paddingVertical="14dp"
+                android:shadowColor="#F2FFFFFF"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:text="@string/my_we"
+                android:textColor="@color/primary_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <View
                 android:layout_width="match_parent"
@@ -357,7 +342,7 @@
 
             <TextView
                 android:id="@+id/menuItemAbout"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:paddingHorizontal="20dp"
