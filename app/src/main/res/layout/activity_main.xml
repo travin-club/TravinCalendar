@@ -331,7 +331,7 @@
                 android:shadowDy="1"
                 android:shadowRadius="4"
                 android:text="@string/my_we"
-                android:textColor="@color/primary_dark"
+                android:textColor="#0077FF"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
