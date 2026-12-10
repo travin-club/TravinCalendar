@@ -4,15 +4,18 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:fitsSystemWindows="true"
     android:background="@color/background">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/primary"
+        android:layout_margin="8dp"
+        android:background="@drawable/toolbar_bg"
         app:title="@string/label_event"
-        app:titleTextColor="@android:color/white" />
+        app:titleTextAppearance="@style/ToolbarTitle"
+        app:navigationIconTint="@color/primary_dark" />
 
     <ScrollView
         android:layout_width="match_parent"

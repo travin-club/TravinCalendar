@@ -20,7 +20,8 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/primary"
+        android:layout_margin="8dp"
+        android:background="@drawable/toolbar_bg"
         app:contentInsetStart="12dp"
         app:contentInsetStartWithNavigation="0dp">
 
@@ -52,8 +53,12 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
+                    android:shadowColor="#F2FFFFFF"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="4"
                     android:text="@string/app_title_full"
-                    android:textColor="@android:color/white"
+                    android:textColor="@color/primary_dark"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -61,8 +66,12 @@
                     android:id="@+id/toolbarSubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:shadowColor="#E6FFFFFF"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="3"
                     android:text="@string/calendar_subtitle"
-                    android:textColor="#E0FFFFFF"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -74,8 +83,12 @@
                 android:gravity="center_vertical|end"
                 android:layout_marginEnd="3dp"
                 android:paddingHorizontal="@dimen/margin_small"
+                android:shadowColor="#F2FFFFFF"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="4"
                 android:text="⋮"
-                android:textColor="@android:color/white"
+                android:textColor="@color/primary_dark"
                 android:textSize="18sp"
                 android:textStyle="bold" />
         </LinearLayout>
