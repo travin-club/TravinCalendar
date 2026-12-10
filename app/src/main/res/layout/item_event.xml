@@ -108,24 +108,28 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_small"
-            android:shadowColor="#E6FFFFFF"
+            android:shadowColor="#F2FFFFFF"
             android:shadowDx="0"
             android:shadowDy="1"
-            android:shadowRadius="3"
+            android:shadowRadius="4"
             android:textAppearance="?attr/textAppearanceBody2"
-            android:textColor="@color/text_secondary" />
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/eventTime"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_small"
-            android:shadowColor="#E6FFFFFF"
+            android:shadowColor="#F2FFFFFF"
             android:shadowDx="0"
             android:shadowDy="1"
-            android:shadowRadius="3"
+            android:shadowRadius="4"
             android:textAppearance="?attr/textAppearanceBody2"
-            android:textColor="@color/text_secondary" />
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
         <!-- Краткое описание (вместо колонки «Место») -->
         <TextView
@@ -133,12 +137,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_small"
-            android:shadowColor="#E6FFFFFF"
+            android:shadowColor="#F2FFFFFF"
             android:shadowDx="0"
             android:shadowDy="1"
-            android:shadowRadius="3"
+            android:shadowRadius="4"
             android:textAppearance="?attr/textAppearanceBody2"
-            android:textColor="@color/text_secondary" />
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
 
         <!-- Полное описание — раскрывается по нажатию на карточку -->
         <TextView
@@ -148,12 +153,13 @@
             android:layout_marginTop="@dimen/margin_small"
             android:autoLink="web"
             android:linksClickable="true"
-            android:shadowColor="#E6FFFFFF"
+            android:shadowColor="#F2FFFFFF"
             android:shadowDx="0"
             android:shadowDy="1"
-            android:shadowRadius="3"
+            android:shadowRadius="4"
             android:textAppearance="?attr/textAppearanceBody2"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
             android:textColorLink="@color/primary"
             android:visibility="gone" />
 

@@ -12,7 +12,7 @@
   <link rel="icon" href="./icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="preconnect" href="https://docs.google.com">
-  <link rel="stylesheet" href="./styles.css?v=30">
+  <link rel="stylesheet" href="./styles.css?v=31">
 </head>
 <body>
   <div class="app-shell">
@@ -71,8 +71,10 @@
   <dialog class="about-dialog" id="aboutDialog">
     <div class="dialog-card">
       <h2>О приложении</h2>
-      <p>Web-версия для iPhone и других устройств.</p>
-      <p class="muted">Совет для iPhone: откройте страницу в Safari, нажмите «Поделиться» → «На экран „Домой“», чтобы использовать как приложение.</p>
+      <div class="dialog-frame">
+        <p>Web-версия для iPhone и других устройств.</p>
+        <p class="muted">Совет для iPhone: откройте страницу в Safari, нажмите «Поделиться» → «На экран „Домой“», чтобы использовать как приложение.</p>
+      </div>
       <div class="dialog-actions">
         <span class="dialog-version" id="aboutVersion">Версия 1.4.0</span>
         <a class="btn" id="downloadAndroid" href="https://github.com/travin-club/TravinCalendar/releases/download/v1.4.0/TravinCalendar-v1.4.0-2026-12-10.apk" target="_blank" rel="noopener noreferrer">Скачать для Android</a>

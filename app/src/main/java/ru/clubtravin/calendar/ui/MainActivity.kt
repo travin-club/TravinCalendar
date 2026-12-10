@@ -15,7 +15,6 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.widget.GridLayout
 import android.widget.ImageView
-import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -89,31 +88,27 @@ class MainActivity : AppCompatActivity() {
         // чтобы фоновый сканер и напоминания могли их показывать
         requestNotificationsPermissionOnFirstLaunch()
 
-        // Кнопка «Настройки» в верхней плашке: открывает меню («Мои напоминания», «Мы», «О приложения»)
+        // Кнопка «i» в верхней плашке: открывает центрированное меню
+        val menuOverlay = findViewById<android.view.View>(R.id.menuOverlay)
         val settingsButton: TextView = findViewById(R.id.settingsButton)
-        settingsButton.setOnClickListener {
-            PopupMenu(this, settingsButton).apply {
-                menuInflater.inflate(R.menu.popup_settings, menu)
-                // Иконка пункта «Мы» — по размеру заглавной буквы «М»
-                menu.findItem(R.id.action_my_vk)?.icon?.let { icon ->
-                    val size = (18f * resources.displayMetrics.density).toInt()
-                    icon.setBounds(0, 0, size, size)
-                }
-                setOnMenuItemClickListener { item ->
-                    when (item.itemId) {
-                        R.id.action_my_reminders -> startActivity(RemindersActivity.intent(this@MainActivity))
-                        R.id.action_my_vk -> startActivity(
-                            android.content.Intent(
-                                android.content.Intent.ACTION_VIEW,
-                                android.net.Uri.parse(getString(R.string.vk_tourclub_url))
-                            )
-                        )
-                        R.id.action_about_app -> startActivity(AboutActivity.intent(this@MainActivity))
-                    }
-                    true
-                }
-                show()
-            }
+        settingsButton.setOnClickListener { menuOverlay.visibility = android.view.View.VISIBLE }
+        menuOverlay.setOnClickListener { menuOverlay.visibility = android.view.View.GONE }
+        findViewById<TextView>(R.id.menuItemReminders).setOnClickListener {
+            menuOverlay.visibility = android.view.View.GONE
+            startActivity(RemindersActivity.intent(this))
+        }
+        findViewById<android.view.View>(R.id.menuItemVk).setOnClickListener {
+            menuOverlay.visibility = android.view.View.GONE
+            startActivity(
+                android.content.Intent(
+                    android.content.Intent.ACTION_VIEW,
+                    android.net.Uri.parse(getString(R.string.vk_tourclub_url))
+                )
+            )
+        }
+        findViewById<TextView>(R.id.menuItemAbout).setOnClickListener {
+            menuOverlay.visibility = android.view.View.GONE
+            startActivity(AboutActivity.intent(this))
         }
 
         swipeRefresh = findViewById(R.id.swipeRefresh)
