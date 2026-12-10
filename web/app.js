@@ -5,7 +5,7 @@
   const TABLE_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSUK9uq3eph5xcVw4J4rjVNBi-abYfkSRTv1sJzjz4YNQG3wL8IsQl48uCr4JWmXle9eCZG9gf_CKoI/pub?output=csv';
   // Fallback for browsers where direct CORS fetch is blocked
   const CORS_FALLBACK = 'https://corsproxy.io/?url=';
-  const APP_VERSION = '1.3.10';
+  const APP_VERSION = '1.4.0';
 
   const TYPE_MAP = [
     { key: 'CLUB',       label: 'Событие клуба',      color: '#E53935', keywords: ['собрание', 'форум', 'клуб'] },
@@ -110,7 +110,7 @@
     if (downloadBtn) {
       downloadBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        window.open('https://github.com/travin-club/TravinCalendar/releases/download/v1.3.10/TravinCalendar-v1.3.10-2026-12-10.apk', '_blank', 'noopener');
+        window.open('https://github.com/travin-club/TravinCalendar/releases/download/v1.4.0/TravinCalendar-v1.4.0-2026-12-10.apk', '_blank', 'noopener');
       });
     }
   }
