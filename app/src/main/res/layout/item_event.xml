@@ -98,10 +98,9 @@
             android:shadowColor="#F2FFFFFF"
             android:shadowDx="0"
             android:shadowDy="1"
-            android:shadowRadius="4"
+            android:shadowRadius="8"
             android:textAppearance="?attr/textAppearanceBody1"
-            android:textSize="@dimen/text_title"
-            android:textStyle="bold" />
+            android:textSize="@dimen/text_title" />
 
         <TextView
             android:id="@+id/eventDate"
@@ -111,7 +110,7 @@
             android:shadowColor="#F2FFFFFF"
             android:shadowDx="0"
             android:shadowDy="1"
-            android:shadowRadius="4"
+            android:shadowRadius="6"
             android:textAppearance="?attr/textAppearanceBody2"
             android:textColor="@color/text_primary"
             android:textSize="15sp"
@@ -125,7 +124,7 @@
             android:shadowColor="#F2FFFFFF"
             android:shadowDx="0"
             android:shadowDy="1"
-            android:shadowRadius="4"
+            android:shadowRadius="6"
             android:textAppearance="?attr/textAppearanceBody2"
             android:textColor="@color/text_primary"
             android:textSize="15sp"
@@ -140,10 +139,11 @@
             android:shadowColor="#F2FFFFFF"
             android:shadowDx="0"
             android:shadowDy="1"
-            android:shadowRadius="4"
+            android:shadowRadius="6"
             android:textAppearance="?attr/textAppearanceBody2"
             android:textColor="@color/text_primary"
-            android:textSize="15sp" />
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
         <!-- Полное описание — раскрывается по нажатию на карточку -->
         <TextView
@@ -156,7 +156,7 @@
             android:shadowColor="#F2FFFFFF"
             android:shadowDx="0"
             android:shadowDy="1"
-            android:shadowRadius="4"
+            android:shadowRadius="6"
             android:textAppearance="?attr/textAppearanceBody2"
             android:textColor="@color/text_primary"
             android:textSize="15sp"
