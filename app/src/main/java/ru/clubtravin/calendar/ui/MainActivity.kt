@@ -355,7 +355,7 @@ class MainActivity : ThemedActivity() {
             view.setTextColor(
                 when {
                     isSelected -> Color.WHITE
-                    hasFutureEvents -> palette.title
+                    hasFutureEvents -> palette.accent
                     dayEvents.isNotEmpty() -> palette.dayPast
                     else -> palette.muted
                 }
@@ -369,7 +369,7 @@ class MainActivity : ThemedActivity() {
                 val dot = ContextCompat.getDrawable(this, R.drawable.event_dot)?.mutate()
                 val dotColor = when {
                     isSelected -> Color.WHITE
-                    hasFutureEvents -> palette.primary
+                    hasFutureEvents -> palette.accent
                     else -> palette.dayPast
                 }
                 dot?.setTint(dotColor)

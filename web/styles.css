@@ -164,8 +164,11 @@ a { color: var(--primary); }
   position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
   width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
 }
-.day-cell.has-future-events { color: var(--primary-dark); }
-.day-cell.has-future-events::after { background: var(--primary); }
+.day-cell.has-future-events { color: var(--accent); }
+.day-cell.has-future-events::after { background: var(--accent); }
+/* События, которые уже прошли: серая дата и серая точка */
+.day-cell.has-events:not(.has-future-events) { color: var(--day-past); }
+.day-cell.has-events:not(.has-future-events)::after { background: var(--day-past); }
 .day-cell.selected {
   background: var(--primary); color: #fff !important;
   box-shadow: none;
