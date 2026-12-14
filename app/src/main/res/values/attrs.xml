@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Тематические цвета оформления.
+         Значения задаются в темах AppTheme (цветная), AppTheme.Light, AppTheme.Dark. -->
+    <attr name="appBg" format="color" />
+    <attr name="appCard" format="color" />
+    <attr name="appCardPast" format="color" />
+    <attr name="appPanel" format="color" />
+    <attr name="appText" format="color" />
+    <attr name="appTextMuted" format="color" />
+    <attr name="appTitle" format="color" />
+    <attr name="appAccent" format="color" />
+    <attr name="appLink" format="color" />
+    <attr name="appTextShadow" format="color" />
+    <attr name="appMenuSeparator" format="color" />
+    <attr name="appButtonBg" format="color" />
+    <attr name="appButtonText" format="color" />
+    <attr name="appButtonTint" format="color" />
+
+    <!-- Тематические drawable-фоны -->
+    <attr name="appToolbarBg" format="reference" />
+    <attr name="appMenuBg" format="reference" />
+    <attr name="appIconBtnBg" format="reference" />
+    <attr name="appNavBg" format="reference" />
+</resources>

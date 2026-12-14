@@ -2,7 +2,8 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="?attr/appBg">
 
     <ImageView
         android:id="@+id/pageBg"
@@ -21,7 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:layout_margin="8dp"
-        android:background="@drawable/toolbar_bg"
+        android:background="?attr/appToolbarBg"
         app:contentInsetStart="8dp"
         app:contentInsetEnd="8dp">
 
@@ -33,12 +34,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:shadowColor="#F2FFFFFF"
+                android:shadowColor="?attr/appTextShadow"
                 android:shadowDx="0"
                 android:shadowDy="1"
                 android:shadowRadius="4"
                 android:text="@string/about_app"
-                android:textColor="@color/primary_dark"
+                android:textColor="?attr/appTitle"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -50,7 +51,7 @@
                 android:padding="10dp"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_chevron_left"
-                android:tint="@color/primary_dark" />
+                android:tint="?attr/appTitle" />
         </FrameLayout>
     </com.google.android.material.appbar.MaterialToolbar>
 
@@ -60,7 +61,7 @@
         android:layout_marginStart="@dimen/margin_medium"
         android:layout_marginEnd="@dimen/margin_medium"
         android:layout_marginTop="8dp"
-        app:cardBackgroundColor="#ECEFF1"
+        app:cardBackgroundColor="?attr/appPanel"
         app:cardCornerRadius="16dp"
         app:cardElevation="2dp">
 
@@ -74,12 +75,12 @@
                 android:id="@+id/webVersionText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:shadowColor="#F2FFFFFF"
+                android:shadowColor="?attr/appTextShadow"
                 android:shadowDx="0"
                 android:shadowDy="1"
                 android:shadowRadius="4"
                 android:text="Web-версия для iPhone и других устройств: нажмите сюда"
-                android:textColor="#0000EE"
+                android:textColor="?attr/appLink"
                 android:textSize="15sp" />
 
             <TextView
@@ -87,12 +88,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_small"
-                android:shadowColor="#F2FFFFFF"
+                android:shadowColor="?attr/appTextShadow"
                 android:shadowDx="0"
                 android:shadowDy="1"
                 android:shadowRadius="4"
                 android:text="@string/about_version"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/appTextMuted"
                 android:textSize="15sp" />
 
             <TextView
@@ -100,13 +101,88 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_small"
-                android:shadowColor="#F2FFFFFF"
+                android:shadowColor="?attr/appTextShadow"
                 android:shadowDx="0"
                 android:shadowDy="1"
                 android:shadowRadius="4"
                 android:text="@string/about_developer"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/appTextMuted"
                 android:textSize="15sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Переключатель оформления: цветная тема с картинками, светлая и тёмная без картинок -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_medium"
+        android:layout_marginEnd="@dimen/margin_medium"
+        android:layout_marginTop="8dp"
+        app:cardBackgroundColor="?attr/appPanel"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="2dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/theme_label"
+                android:textColor="?attr/appTextMuted"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/themeColorful"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/appNavBg"
+                    android:gravity="center"
+                    android:paddingVertical="10dp"
+                    android:text="@string/theme_colorful"
+                    android:textColor="?attr/appButtonText"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/themeLight"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/appNavBg"
+                    android:gravity="center"
+                    android:paddingVertical="10dp"
+                    android:text="@string/theme_light"
+                    android:textColor="?attr/appButtonText"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/themeDark"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="?attr/appNavBg"
+                    android:gravity="center"
+                    android:paddingVertical="10dp"
+                    android:text="@string/theme_dark"
+                    android:textColor="?attr/appButtonText"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -120,16 +196,16 @@
         android:minWidth="0dp"
         android:paddingHorizontal="20dp"
         android:paddingVertical="10dp"
-        android:shadowColor="#F2FFFFFF"
+        android:shadowColor="?attr/appTextShadow"
         android:shadowDx="0"
         android:shadowDy="1"
         android:shadowRadius="4"
         android:text="@string/update_check"
         android:textAllCaps="false"
-        android:textColor="@color/primary_dark"
+        android:textColor="?attr/appTitle"
         android:textSize="14sp"
         android:textStyle="bold"
-        android:background="@drawable/toolbar_bg"
-        app:backgroundTint="#FFFFFFFF" />
+        android:background="?attr/appToolbarBg"
+        app:backgroundTint="?attr/appButtonTint" />
     </LinearLayout>
 </FrameLayout>

@@ -27,7 +27,7 @@ import ru.clubtravin.calendar.util.DateFormatter
  * Внутренние напоминания: локальное уведомление (push + звуковой сигнал) по расписанию AlarmManager.
  * Удаление напоминания — удаление из локального хранилища.
  */
-class RemindersActivity : AppCompatActivity() {
+class RemindersActivity : ThemedActivity() {
 
     private lateinit var remindersList: RecyclerView
     private lateinit var emptyText: TextView
@@ -40,14 +40,19 @@ class RemindersActivity : AppCompatActivity() {
         setContentView(R.layout.activity_reminders)
 
         // Фон по сезону текущего месяца (как на главном экране)
-        val m = Calendar.getInstance().get(Calendar.MONTH)
-        val bgRes = when (m) {
-            11, 0, 1 -> R.drawable.page_bg_winter
-            2, 3, 4 -> R.drawable.page_bg_spring
-            5, 6, 7 -> R.drawable.page_bg_summer
-            else -> R.drawable.page_bg_autumn
+        val pageBg = findViewById<ImageView>(R.id.pageBg)
+        if (ThemeManager.hasImages(this)) {
+            val m = Calendar.getInstance().get(Calendar.MONTH)
+            val bgRes = when (m) {
+                11, 0, 1 -> R.drawable.page_bg_winter
+                2, 3, 4 -> R.drawable.page_bg_spring
+                5, 6, 7 -> R.drawable.page_bg_summer
+                else -> R.drawable.page_bg_autumn
+            }
+            pageBg.setImageResource(bgRes)
+        } else {
+            pageBg.visibility = View.GONE
         }
-        findViewById<ImageView>(R.id.pageBg).setImageResource(bgRes)
 
         findViewById<android.view.View>(R.id.backButton).setOnClickListener { finish() }
 
@@ -170,6 +175,7 @@ class RemindersActivity : AppCompatActivity() {
 
         class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
             val reminderBg: ImageView = itemView.findViewById(R.id.reminderBg)
+            val reminderBgOverlay: View = itemView.findViewById(R.id.reminderBgOverlay)
             val eventTitle: TextView = itemView.findViewById(R.id.eventTitle)
             val eventDate: TextView = itemView.findViewById(R.id.eventDate)
             val eventStartTime: TextView = itemView.findViewById(R.id.eventStartTime)
@@ -182,6 +188,9 @@ class RemindersActivity : AppCompatActivity() {
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val event = items[position]
+            val withImages = ThemeManager.hasImages(context)
+            holder.reminderBg.visibility = if (withImages) View.VISIBLE else View.GONE
+            holder.reminderBgOverlay.visibility = if (withImages) View.VISIBLE else View.GONE
             holder.reminderBg.scaleType = ImageView.ScaleType.MATRIX
             holder.reminderBg.setImageResource(cardImageRes(event.type))
             if (holder.reminderBg.getTag(R.id.reminderBg) != true) {

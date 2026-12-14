@@ -1,21 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- =====================================================================
+         Тема 1 — Цветная (с картинками). Базовое оформление приложения.
+         ===================================================================== -->
     <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryDark">@color/primary_dark</item>
         <item name="colorOnPrimary">@android:color/white</item>
         <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorSecondary">@color/accent</item>
         <item name="colorSecondaryVariant">@color/primary_light</item>
         <item name="colorSurface">@color/card</item>
         <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorError">@color/delete_red</item>
         <item name="android:statusBarColor">@color/primary_dark</item>
         <item name="android:windowTranslucentStatus">false</item>
         <item name="android:windowBackground">@color/background</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <item name="appBg">@color/background</item>
+        <item name="appCard">@color/card</item>
+        <item name="appCardPast">@color/card_past</item>
+        <item name="appPanel">#ECEFF1</item>
+        <item name="appText">@color/text_primary</item>
+        <item name="appTextMuted">@color/text_secondary</item>
+        <item name="appTitle">@color/primary_dark</item>
+        <item name="appAccent">@color/accent</item>
+        <item name="appLink">#0000EE</item>
+        <item name="appTextShadow">#F2FFFFFF</item>
+        <item name="appMenuSeparator">#33FFFFFF</item>
+        <item name="appButtonBg">#BFECEFF1</item>
+        <item name="appButtonText">#37474F</item>
+        <item name="appButtonTint">#FFFFFFFF</item>
+        <item name="appToolbarBg">@drawable/toolbar_bg</item>
+        <item name="appMenuBg">@drawable/menu_bg</item>
+        <item name="appIconBtnBg">@drawable/icon_btn_bg</item>
+        <item name="appNavBg">@drawable/month_nav_bg</item>
+    </style>
+
+    <!-- =====================================================================
+         Тема 2 — Светлая (без картинок).
+         ===================================================================== -->
+    <style name="AppTheme.Light" parent="AppTheme">
+        <item name="android:windowBackground">#F2F4F5</item>
+        <item name="android:statusBarColor">#F2F4F5</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorSurface">#FFFFFF</item>
+
+        <item name="appBg">#F2F4F5</item>
+        <item name="appCard">#FFFFFF</item>
+        <item name="appCardPast">#E8EBEC</item>
+        <item name="appPanel">#FFFFFF</item>
+        <item name="appText">#212121</item>
+        <item name="appTextMuted">#616161</item>
+        <item name="appTitle">#004A3F</item>
+        <item name="appAccent">#FF6D00</item>
+        <item name="appLink">#0000EE</item>
+        <item name="appTextShadow">#00000000</item>
+        <item name="appMenuSeparator">#E0E0E0</item>
+        <item name="appButtonBg">#ECEFF1</item>
+        <item name="appButtonText">#37474F</item>
+        <item name="appButtonTint">#FFFFFFFF</item>
+        <item name="appToolbarBg">@drawable/toolbar_bg_light</item>
+        <item name="appMenuBg">@drawable/menu_bg_light</item>
+        <item name="appIconBtnBg">@drawable/icon_btn_bg_light</item>
+        <item name="appNavBg">@drawable/month_nav_bg_light</item>
+    </style>
+
+    <!-- =====================================================================
+         Тема 3 — Тёмная (без картинок).
+         ===================================================================== -->
+    <style name="AppTheme.Dark" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondaryVariant">@color/primary_light</item>
+        <item name="colorSurface">#1E1E1E</item>
+        <item name="colorOnSurface">#E6E6E6</item>
+        <item name="colorError">@color/delete_red</item>
+        <item name="android:statusBarColor">#121212</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowBackground">#121212</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <item name="appBg">#121212</item>
+        <item name="appCard">#1E1E1E</item>
+        <item name="appCardPast">#262626</item>
+        <item name="appPanel">#1E1E1E</item>
+        <item name="appText">#E6E6E6</item>
+        <item name="appTextMuted">#A8B0B0</item>
+        <item name="appTitle">#7FD8CB</item>
+        <item name="appAccent">#FFB74D</item>
+        <item name="appLink">#64B5F6</item>
+        <item name="appTextShadow">#00000000</item>
+        <item name="appMenuSeparator">#3A3A3A</item>
+        <item name="appButtonBg">#2F2F2F</item>
+        <item name="appButtonText">#DADADA</item>
+        <item name="appButtonTint">#FF2F2F2F</item>
+        <item name="appToolbarBg">@drawable/toolbar_bg_dark</item>
+        <item name="appMenuBg">@drawable/menu_bg_dark</item>
+        <item name="appIconBtnBg">@drawable/icon_btn_bg_dark</item>
+        <item name="appNavBg">@drawable/month_nav_bg_dark</item>
     </style>
 
     <style name="ToolbarTitle" parent="">
-        <item name="android:textColor">@color/primary_dark</item>
-        <item name="android:shadowColor">#F2FFFFFF</item>
+        <item name="android:textColor">?attr/appTitle</item>
+        <item name="android:shadowColor">?attr/appTextShadow</item>
         <item name="android:shadowDx">0</item>
         <item name="android:shadowDy">1</item>
         <item name="android:shadowRadius">4</item>
@@ -33,7 +125,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
         <item name="android:gravity">center</item>
-        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textColor">?attr/appTextMuted</item>
         <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:paddingVertical">4dp</item>

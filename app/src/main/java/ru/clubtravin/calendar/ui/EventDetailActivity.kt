@@ -15,7 +15,7 @@ import ru.clubtravin.calendar.model.Event
 import ru.clubtravin.calendar.util.DateFormatter
 
 /** Экран с подробностями выбранного события (название, тип, дата, место, описание, ссылка). */
-class EventDetailActivity : AppCompatActivity() {
+class EventDetailActivity : ThemedActivity() {
 
     companion object {
         const val EXTRA_EVENT = "extra_event"

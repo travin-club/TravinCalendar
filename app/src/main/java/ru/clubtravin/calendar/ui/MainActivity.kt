@@ -34,7 +34,7 @@ import kotlin.math.abs
 /**
  * Главный экран: сетка месяца с выделением дней, где есть события, и список событий.
  */
-class MainActivity : AppCompatActivity() {
+class MainActivity : ThemedActivity() {
 
     private lateinit var swipeRefresh: SwipeRefreshLayout
     private lateinit var eventsList: RecyclerView
@@ -69,6 +69,7 @@ class MainActivity : AppCompatActivity() {
     private var cells: List<MonthCell> = emptyList()
     private var cellViews: List<TextView> = emptyList()
     private var selectedDayMillis: Long? = null
+    private lateinit var palette: AppPalette
 
     /** Приёмник от фонового сканера: при появлении новых событий обновляет список. */
     private val newEventsReceiver = object : BroadcastReceiver() {
@@ -80,6 +81,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        palette = ThemeManager.palette(this)
 
         val toolbar: MaterialToolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
@@ -252,6 +254,11 @@ class MainActivity : AppCompatActivity() {
     /** Строит сетку месяца: 42 ячейки 7×6, дни других месяцев — пустые. */
     /** Фон всей страницы по сезону месяца календаря (календарь оставляет свой фон). */
     private fun updatePageBg() {
+        if (!ThemeManager.hasImages(this)) {
+            pageBg.visibility = android.view.View.GONE
+            return
+        }
+        pageBg.visibility = android.view.View.VISIBLE
         val m = displayedMonth.get(Calendar.MONTH)
         val res = when (m) {
             11, 0, 1 -> R.drawable.page_bg_winter
@@ -263,6 +270,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateCalendarBg() {
+        val overlay = findViewById<android.view.View>(R.id.calendarOverlay)
+        if (!ThemeManager.hasImages(this)) {
+            calendarBg.visibility = android.view.View.GONE
+            overlay.visibility = android.view.View.GONE
+            return
+        }
+        calendarBg.visibility = android.view.View.VISIBLE
+        overlay.visibility = android.view.View.VISIBLE
         val m = displayedMonth.get(Calendar.MONTH)
         val res = when (m) {
             11, 0, 1 -> R.drawable.calendar_bg_winter
@@ -327,7 +342,7 @@ class MainActivity : AppCompatActivity() {
             val dateMillis = cells[index].dateMillis
             if (dateMillis == null) {
                 view.background = null
-                view.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
+                view.setTextColor(palette.muted)
                 view.typeface = Typeface.DEFAULT
                 view.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0)
                 return@forEachIndexed
@@ -340,9 +355,9 @@ class MainActivity : AppCompatActivity() {
             view.setTextColor(
                 when {
                     isSelected -> Color.WHITE
-                    hasFutureEvents -> ContextCompat.getColor(this, R.color.primary_dark)
-                    dayEvents.isNotEmpty() -> ContextCompat.getColor(this, R.color.day_past)
-                    else -> ContextCompat.getColor(this, R.color.text_secondary)
+                    hasFutureEvents -> palette.title
+                    dayEvents.isNotEmpty() -> palette.dayPast
+                    else -> palette.muted
                 }
             )
             when {
@@ -354,8 +369,8 @@ class MainActivity : AppCompatActivity() {
                 val dot = ContextCompat.getDrawable(this, R.drawable.event_dot)?.mutate()
                 val dotColor = when {
                     isSelected -> Color.WHITE
-                    hasFutureEvents -> ContextCompat.getColor(this, R.color.primary)
-                    else -> ContextCompat.getColor(this, R.color.day_past)
+                    hasFutureEvents -> palette.primary
+                    else -> palette.dayPast
                 }
                 dot?.setTint(dotColor)
                 view.setCompoundDrawablesWithIntrinsicBounds(null, null, null, dot)

@@ -2,7 +2,8 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="?attr/appBg">
 
     <ImageView
         android:id="@+id/pageBg"
@@ -21,7 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:layout_margin="8dp"
-        android:background="@drawable/toolbar_bg"
+        android:background="?attr/appToolbarBg"
         app:contentInsetStart="12dp"
         app:contentInsetStartWithNavigation="0dp"
         app:contentInsetEnd="12dp">
@@ -54,12 +55,12 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:shadowColor="#F2FFFFFF"
+                    android:shadowColor="?attr/appTextShadow"
                     android:shadowDx="0"
                     android:shadowDy="1"
                     android:shadowRadius="4"
                     android:text="@string/app_title_full"
-                    android:textColor="@color/primary_dark"
+                    android:textColor="?attr/appTitle"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -67,12 +68,12 @@
                     android:id="@+id/toolbarSubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:shadowColor="#E6FFFFFF"
+                    android:shadowColor="?attr/appTextShadow"
                     android:shadowDx="0"
                     android:shadowDy="1"
                     android:shadowRadius="3"
                     android:text="@string/calendar_subtitle"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/appTextMuted"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -82,13 +83,13 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:gravity="center"
-                android:background="@drawable/icon_btn_bg"
-                android:shadowColor="#F2FFFFFF"
+                android:background="?attr/appIconBtnBg"
+                android:shadowColor="?attr/appTextShadow"
                 android:shadowDx="0"
                 android:shadowDy="1"
                 android:shadowRadius="4"
                 android:text="i"
-                android:textColor="@color/primary_dark"
+                android:textColor="?attr/appTitle"
                 android:textSize="20sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -117,7 +118,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/margin_medium"
                     android:layout_marginTop="@dimen/margin_small"
-                    app:cardBackgroundColor="@color/card"
+                    app:cardBackgroundColor="?attr/appCard"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="2dp">
 
@@ -136,6 +137,7 @@
                             app:layout_constraintEnd_toEndOf="parent" />
 
                         <View
+                            android:id="@+id/calendarOverlay"
                             android:layout_width="match_parent"
                             android:layout_height="0dp"
                             android:background="@drawable/calendar_bg_overlay"
@@ -164,12 +166,12 @@
                                 android:id="@+id/prevMonth"
                                 android:layout_width="44dp"
                                 android:layout_height="44dp"
-                                android:background="@drawable/month_nav_bg"
+                                android:background="?attr/appNavBg"
                                 android:contentDescription="@string/prev_month"
                                 android:padding="12dp"
                                 android:scaleType="centerInside"
                                 android:src="@drawable/ic_chevron_left"
-                                android:tint="@color/primary_dark" />
+                                android:tint="?attr/appTitle" />
 
                             <LinearLayout
                                 android:layout_width="0dp"
@@ -182,7 +184,7 @@
                                     android:id="@+id/monthHeader"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:textColor="@color/primary_dark"
+                                    android:textColor="?attr/appTitle"
                                     android:textSize="22sp"
                                     android:textStyle="bold" />
 
@@ -193,7 +195,7 @@
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="2dp"
                                     android:text="Сегодня"
-                                    android:textColor="@color/accent"
+                                    android:textColor="?attr/appAccent"
                                     android:textSize="13sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
@@ -202,12 +204,12 @@
                                 android:id="@+id/nextMonth"
                                 android:layout_width="44dp"
                                 android:layout_height="44dp"
-                                android:background="@drawable/month_nav_bg"
+                                android:background="?attr/appNavBg"
                                 android:contentDescription="@string/next_month"
                                 android:padding="12dp"
                                 android:scaleType="centerInside"
                                 android:src="@drawable/ic_chevron_right"
-                                android:tint="@color/primary_dark" />
+                                android:tint="?attr/appTitle" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -248,12 +250,12 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:shadowColor="#F2FFFFFF"
+                        android:shadowColor="?attr/appTextShadow"
                         android:shadowDx="0"
                         android:shadowDy="1"
                         android:shadowRadius="4"
                         android:text="@string/events_upcoming"
-                        android:textColor="@color/primary_dark"
+                        android:textColor="?attr/appTitle"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -261,11 +263,11 @@
                         android:id="@+id/eventsCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:shadowColor="#E6FFFFFF"
+                        android:shadowColor="?attr/appTextShadow"
                         android:shadowDx="0"
                         android:shadowDy="1"
                         android:shadowRadius="3"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/appTextMuted"
                         android:textSize="14sp" />
                 </LinearLayout>
 
@@ -295,7 +297,7 @@
             android:layout_gravity="center_horizontal|top"
             android:layout_marginTop="104dp"
             android:orientation="vertical"
-            android:background="@drawable/menu_bg"
+            android:background="?attr/appMenuBg"
             android:padding="8dp">
 
             <TextView
@@ -305,19 +307,19 @@
                 android:gravity="center"
                 android:paddingHorizontal="20dp"
                 android:paddingVertical="14dp"
-                android:shadowColor="#F2FFFFFF"
+                android:shadowColor="?attr/appTextShadow"
                 android:shadowDx="0"
                 android:shadowDy="1"
                 android:shadowRadius="4"
                 android:text="@string/my_reminders"
-                android:textColor="@color/primary_dark"
+                android:textColor="?attr/appTitle"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#33FFFFFF" />
+                android:background="?attr/appMenuSeparator" />
 
             <TextView
                 android:id="@+id/menuItemVk"
@@ -326,7 +328,7 @@
                 android:gravity="center"
                 android:paddingHorizontal="20dp"
                 android:paddingVertical="14dp"
-                android:shadowColor="#F2FFFFFF"
+                android:shadowColor="?attr/appTextShadow"
                 android:shadowDx="0"
                 android:shadowDy="1"
                 android:shadowRadius="4"
@@ -338,7 +340,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#33FFFFFF" />
+                android:background="?attr/appMenuSeparator" />
 
             <TextView
                 android:id="@+id/menuItemAbout"
@@ -347,12 +349,12 @@
                 android:gravity="center"
                 android:paddingHorizontal="20dp"
                 android:paddingVertical="14dp"
-                android:shadowColor="#F2FFFFFF"
+                android:shadowColor="?attr/appTextShadow"
                 android:shadowDx="0"
                 android:shadowDy="1"
                 android:shadowRadius="4"
                 android:text="@string/about_app"
-                android:textColor="@color/primary_dark"
+                android:textColor="?attr/appTitle"
                 android:textSize="16sp"
                 android:textStyle="bold" />
         </LinearLayout>

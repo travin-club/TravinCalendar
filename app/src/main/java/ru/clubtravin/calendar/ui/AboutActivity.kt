@@ -2,29 +2,35 @@ package ru.clubtravin.calendar.ui
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.appbar.MaterialToolbar
 import ru.clubtravin.calendar.R
 
 /** Экран «О приложении» (доступен из Настроек). */
-class AboutActivity : AppCompatActivity() {
+class AboutActivity : ThemedActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_about)
 
-        // Фон по сезону текущего месяца (как на главном экране)
-        val m = java.util.Calendar.getInstance().get(java.util.Calendar.MONTH)
-        val bgRes = when (m) {
-            11, 0, 1 -> R.drawable.page_bg_winter
-            2, 3, 4 -> R.drawable.page_bg_spring
-            5, 6, 7 -> R.drawable.page_bg_summer
-            else -> R.drawable.page_bg_autumn
+        // Фон по сезону текущего месяца (как на главном экране).
+        // В светлой и тёмной темах картинки не показываются — только ровный фон.
+        val pageBg = findViewById<ImageView>(R.id.pageBg)
+        if (ThemeManager.hasImages(this)) {
+            val m = java.util.Calendar.getInstance().get(java.util.Calendar.MONTH)
+            val bgRes = when (m) {
+                11, 0, 1 -> R.drawable.page_bg_winter
+                2, 3, 4 -> R.drawable.page_bg_spring
+                5, 6, 7 -> R.drawable.page_bg_summer
+                else -> R.drawable.page_bg_autumn
+            }
+            pageBg.setImageResource(bgRes)
+        } else {
+            pageBg.visibility = android.view.View.GONE
         }
-        findViewById<ImageView>(R.id.pageBg).setImageResource(bgRes)
 
         findViewById<android.view.View>(R.id.backButton).setOnClickListener { finish() }
 
@@ -45,6 +51,47 @@ class AboutActivity : AppCompatActivity() {
                     android.net.Uri.parse("https://travin-club.github.io/")
                 )
             )
+        }
+
+        setupThemeSelector()
+    }
+
+    /** Три кнопки выбора оформления: цветная, светлая, тёмная. */
+    private fun setupThemeSelector() {
+        val chips = mapOf(
+            AppTheme.COLORFUL to findViewById<TextView>(R.id.themeColorful),
+            AppTheme.LIGHT to findViewById<TextView>(R.id.themeLight),
+            AppTheme.DARK to findViewById<TextView>(R.id.themeDark)
+        )
+        chips.forEach { (theme, chip) ->
+            chip.setOnClickListener { selectTheme(theme) }
+        }
+        updateThemeChips(chips)
+    }
+
+    private fun selectTheme(theme: AppTheme) {
+        if (ThemeManager.current(this) == theme) return
+        ThemeManager.set(this, theme)
+        recreate()
+    }
+
+    private fun updateThemeChips(chips: Map<AppTheme, TextView>) {
+        val current = ThemeManager.current(this)
+        val palette = ThemeManager.palette(this, current)
+        val radius = 12f * resources.displayMetrics.density
+        chips.forEach { (theme, chip) ->
+            val selected = theme == current
+            chip.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = radius
+                if (selected) {
+                    setColor(palette.accent)
+                } else {
+                    setColor(palette.buttonBg)
+                    setStroke((1f * resources.displayMetrics.density).toInt(), palette.muted)
+                }
+            }
+            chip.setTextColor(if (selected) Color.WHITE else palette.buttonText)
         }
     }
 

@@ -12,7 +12,15 @@
   <link rel="icon" href="./icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="preconnect" href="https://docs.google.com">
-  <link rel="stylesheet" href="./styles.css?v=33">
+  <link rel="stylesheet" href="./styles.css?v=34">
+  <link rel="stylesheet" href="./theme.css?v=1">
+  <script>
+    // Тема применяется до отрисовки, чтобы не было вспышки цветного фона
+    try {
+      var t = localStorage.getItem('travin_theme');
+      if (t === 'light' || t === 'dark' || t === 'colorful') document.documentElement.className = 'theme-' + t;
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div class="app-shell">
@@ -75,6 +83,14 @@
         <p>Web-версия для iPhone и других устройств.</p>
         <p class="muted">Совет для iPhone: откройте страницу в Safari, нажмите «Поделиться» → «На экран „Домой“», чтобы использовать как приложение.</p>
       </div>
+      <div class="theme-picker">
+        <div class="theme-picker-label">Оформление</div>
+        <div class="theme-options" role="group" aria-label="Оформление">
+          <button class="theme-option" type="button" data-theme="colorful" aria-pressed="false">Цветная</button>
+          <button class="theme-option" type="button" data-theme="light" aria-pressed="false">Светлая</button>
+          <button class="theme-option" type="button" data-theme="dark" aria-pressed="false">Тёмная</button>
+        </div>
+      </div>
       <div class="dialog-actions">
         <span class="dialog-version" id="aboutVersion">Версия 1.4.2</span>
         <a class="btn" id="downloadAndroid" href="https://github.com/travin-club/TravinCalendar/releases/download/v1.4.2/TravinCalendar-v1.4.2-2026-12-10.apk" target="_blank" rel="noopener noreferrer">Скачать для Android</a>
@@ -104,6 +120,6 @@
     </article>
   </template>
 
-  <script src="./app.js?v=32" defer></script>
+  <script src="./app.js?v=33" defer></script>
 </body>
 </html>

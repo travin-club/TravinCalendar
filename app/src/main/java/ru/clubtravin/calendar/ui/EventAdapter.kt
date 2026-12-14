@@ -32,6 +32,7 @@ class EventAdapter(
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val eventBg: ImageView = itemView.findViewById(R.id.eventBg)
+        val eventBgOverlay: View = itemView.findViewById(R.id.eventBgOverlay)
         val cardBody: LinearLayout = itemView.findViewById(R.id.eventCardBody)
 
         val typeBadge: TextView = itemView.findViewById(R.id.typeBadge)
@@ -50,6 +51,10 @@ class EventAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val event = events[position]
+        val palette = ThemeManager.palette(context)
+        val withImages = ThemeManager.hasImages(context)
+        holder.eventBg.visibility = if (withImages) View.VISIBLE else View.GONE
+        holder.eventBgOverlay.visibility = if (withImages) View.VISIBLE else View.GONE
         holder.eventBg.scaleType = ImageView.ScaleType.MATRIX
         holder.eventBg.setImageResource(cardImageRes(event.type))
         if (holder.eventBg.getTag(R.id.eventBg) != true) {
@@ -78,7 +83,7 @@ class EventAdapter(
         holder.doneBadge.text = context.getString(R.string.done)
         holder.doneBadge.visibility = if (isPast) View.VISIBLE else View.GONE
         // Карточка прошедшего по времени события — серый фон
-        setCardBackground(holder, isPast)
+        setCardBackground(holder, isPast, palette)
         holder.doneBadge.background = GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
             cornerRadius = 20f
@@ -156,9 +161,9 @@ class EventAdapter(
     /**
      * Фон карточки: прошедшие по времени события — серый, остальные — обычный белый.
      */
-    private fun setCardBackground(holder: ViewHolder, isPast: Boolean) {
+    private fun setCardBackground(holder: ViewHolder, isPast: Boolean, palette: AppPalette) {
         (holder.itemView as MaterialCardView).setCardBackgroundColor(
-            ColorStateList.valueOf(ContextCompat.getColor(context, if (isPast) R.color.card_past else R.color.card))
+            ColorStateList.valueOf(if (isPast) palette.cardPast else palette.card)
         )
     }
 

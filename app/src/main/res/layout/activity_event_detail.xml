@@ -5,17 +5,17 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:fitsSystemWindows="true"
-    android:background="@color/background">
+    android:background="?attr/appBg">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:layout_margin="8dp"
-        android:background="@drawable/toolbar_bg"
+        android:background="?attr/appToolbarBg"
         app:title="@string/label_event"
         app:titleTextAppearance="@style/ToolbarTitle"
-        app:navigationIconTint="@color/primary_dark" />
+        app:navigationIconTint="?attr/appTitle" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -25,6 +25,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/margin_medium"
+            app:cardBackgroundColor="?attr/appCard"
             app:cardCornerRadius="@dimen/card_corner"
             app:cardElevation="4dp">
 
@@ -39,6 +40,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textAppearance="?attr/textAppearanceBody2"
+                    android:textColor="?attr/appTextMuted"
                     android:textStyle="bold" />
 
                 <TextView
@@ -46,7 +48,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_small"
-                    android:textAppearance="?attr/textAppearanceHeadline6" />
+                    android:textAppearance="?attr/textAppearanceHeadline6"
+                    android:textColor="?attr/appText" />
 
                 <TextView
                     android:id="@+id/detailDate"
@@ -54,7 +57,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_small"
                     android:textAppearance="?attr/textAppearanceBody2"
-                    android:textColor="@color/text_secondary" />
+                    android:textColor="?attr/appTextMuted" />
 
                 <TextView
                     android:id="@+id/detailTime"
@@ -62,7 +65,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_small"
                     android:textAppearance="?attr/textAppearanceBody2"
-                    android:textColor="@color/text_secondary" />
+                    android:textColor="?attr/appTextMuted" />
 
                 <TextView
                     android:id="@+id/detailLocation"
@@ -70,7 +73,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_small"
                     android:textAppearance="?attr/textAppearanceBody2"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/appTextMuted"
                     android:visibility="gone" />
 
                 <TextView
@@ -79,7 +82,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_small"
                     android:textAppearance="?attr/textAppearanceBody2"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/appTextMuted"
                     android:visibility="gone" />
 
                 <Button
@@ -88,7 +91,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_small"
                     android:text="@string/label_open_link"
-                    android:backgroundTint="@color/accent"
+                    android:backgroundTint="?attr/appAccent"
                     android:textColor="@android:color/white"
                     android:visibility="gone" />
 
@@ -99,7 +102,7 @@
                     android:layout_marginTop="@dimen/margin_small"
                     android:layout_gravity="center"
                     android:text="@string/label_reminder"
-                    android:backgroundTint="@color/primary"
+                    android:backgroundTint="?attr/colorPrimary"
                     android:textColor="@android:color/white" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

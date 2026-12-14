@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/margin_small"
-    app:cardBackgroundColor="@color/card"
+    app:cardBackgroundColor="?attr/appCard"
     app:cardCornerRadius="@dimen/card_corner"
     app:cardElevation="4dp">
 
@@ -24,6 +24,7 @@
                 app:layout_constraintEnd_toEndOf="parent" />
 
             <View
+                android:id="@+id/eventBgOverlay"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:background="@drawable/event_bg_overlay"
@@ -85,7 +86,7 @@
                 android:padding="@dimen/chip_padding"
                 android:text="🔔"
                 android:textSize="@dimen/text_title"
-                android:textColor="@color/accent"
+                android:textColor="?attr/appAccent"
                 android:gravity="center" />
         </LinearLayout>
 
@@ -95,12 +96,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_small"
-            android:shadowColor="#F2FFFFFF"
+            android:shadowColor="?attr/appTextShadow"
             android:shadowDx="0"
             android:shadowDy="1"
             android:shadowRadius="8"
             android:textAppearance="?attr/textAppearanceBody1"
             android:textSize="@dimen/text_title"
+            android:textColor="?attr/appText"
             android:textStyle="bold" />
 
         <TextView
@@ -108,12 +110,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_small"
-            android:shadowColor="#F2FFFFFF"
+            android:shadowColor="?attr/appTextShadow"
             android:shadowDx="0"
             android:shadowDy="1"
             android:shadowRadius="6"
             android:textAppearance="?attr/textAppearanceBody2"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/appText"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -122,12 +124,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_small"
-            android:shadowColor="#F2FFFFFF"
+            android:shadowColor="?attr/appTextShadow"
             android:shadowDx="0"
             android:shadowDy="1"
             android:shadowRadius="6"
             android:textAppearance="?attr/textAppearanceBody2"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/appText"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -137,12 +139,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_small"
-            android:shadowColor="#F2FFFFFF"
+            android:shadowColor="?attr/appTextShadow"
             android:shadowDx="0"
             android:shadowDy="1"
             android:shadowRadius="6"
             android:textAppearance="?attr/textAppearanceBody2"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/appText"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -154,14 +156,14 @@
             android:layout_marginTop="@dimen/margin_small"
             android:autoLink="web"
             android:linksClickable="true"
-            android:shadowColor="#F2FFFFFF"
+            android:shadowColor="?attr/appTextShadow"
             android:shadowDx="0"
             android:shadowDy="1"
             android:shadowRadius="6"
             android:textAppearance="?attr/textAppearanceBody2"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/appText"
             android:textSize="15sp"
-            android:textColorLink="@color/primary"
+            android:textColorLink="?attr/appLink"
             android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
@@ -175,10 +177,10 @@
             android:paddingVertical="6dp"
             android:text="@string/details_show"
             android:textAllCaps="false"
-            android:textColor="#37474F"
+            android:textColor="?attr/appButtonText"
             android:textSize="13sp"
             android:visibility="gone"
-            app:backgroundTint="#BFECEFF1"
+            app:backgroundTint="?attr/appButtonTint"
             app:cornerRadius="10dp" />
                 </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>

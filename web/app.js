@@ -6,6 +6,9 @@
   // Fallback for browsers where direct CORS fetch is blocked
   const CORS_FALLBACK = 'https://corsproxy.io/?url=';
   const APP_VERSION = '1.4.2';
+  const THEME_KEY = 'travin_theme';
+  const THEMES = ['colorful', 'light', 'dark'];
+  let currentTheme = 'colorful';
 
   const TYPE_MAP = [
     { key: 'CLUB',       label: 'Событие клуба',      color: '#E53935', keywords: ['собрание', 'форум', 'клуб'] },
@@ -46,6 +49,10 @@
     return /Android|iPhone|iPod/i.test(navigator.userAgent) || window.innerWidth <= 768;
   }
   function applyPageBackground() {
+    if (currentTheme !== 'colorful') {
+      document.body.style.backgroundImage = 'none';
+      return;
+    }
     const m = state.monthDate.getMonth();
     const imgs = isPhone() ? SEASON_IMAGES_PHONE : SEASON_IMAGES_PC;
     document.body.style.backgroundImage = `url("${imgs[seasonForMonth(m)]}")`;
@@ -80,6 +87,7 @@
   init();
 
   function init() {
+    initTheme();
     document.getElementById('prevMonth').addEventListener('click', () => changeMonth(-1));
     document.getElementById('nextMonth').addEventListener('click', () => changeMonth(1));
     document.getElementById('todayBtn').addEventListener('click', goToday);
@@ -92,14 +100,50 @@
     registerSW();
   }
 
-  function setupAbout() {
-    const dialog = document.getElementById('aboutDialog');
+  // ---- Оформление (тема) ----
+  function initTheme() {
+    let stored = null;
+    try { stored = localStorage.getItem(THEME_KEY); } catch (e) {}
+    setTheme(THEMES.includes(stored) ? stored : 'colorful', false);
+  }
+
+  function setTheme(theme, persist = true) {
+    if (!THEMES.includes(theme)) theme = 'colorful';
+    currentTheme = theme;
+    const root = document.documentElement;
+    root.classList.remove('theme-colorful', 'theme-light', 'theme-dark');
+    root.classList.add('theme-' + theme);
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    }
+    updateThemeButtons();
+    applyPageBackground();
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#121212' : (theme === 'light' ? '#f2f4f5' : '#00695c'));
+    }
+  }
+
+  function updateThemeButtons() {
+    document.querySelectorAll('.theme-option').forEach((btn) => {
+      const active = btn.dataset.theme === currentTheme;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function setupAbout() {    const dialog = document.getElementById('aboutDialog');
     document.getElementById('aboutBtn').addEventListener('click', () => {
       if (dialog.showModal) dialog.showModal();
       else dialog.setAttribute('open', '');
     });
     document.getElementById('closeAbout').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    document.querySelectorAll('.theme-option').forEach((btn) => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.theme));
+    });
+    updateThemeButtons();
 
     const appVersionEl = document.getElementById('appVersion');
     const aboutVersionEl = document.getElementById('aboutVersion');
