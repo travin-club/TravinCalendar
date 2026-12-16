@@ -19,7 +19,7 @@
     { key: 'LEKTSIYA',   label: 'Лекция',             color: '#7B1FA2', keywords: ['лекция', 'лектор'] },
     { key: 'TURSECTION', label: 'Турсекция',          color: '#00897B', keywords: ['турсекц', 'секция'] },
     { key: 'MASTERCLASS', label: 'Мастер-класс',       color: '#FF6D00', keywords: ['мастер-класс', 'мастер класс', 'мастеркласс'] },
-    { key: 'SEMINAR',     label: 'Семинар инструкторов-проводников', color: '#BDBDBD', keywords: ['семинар'] },
+    { key: 'SEMINAR',     label: 'Семинар инструкторов-проводников', color: '#8F6E7E', keywords: ['семинар'] },
     { key: 'PROCH',      label: 'Прочее',             color: '#424242', keywords: [] },
   ];
   const DEFAULT_TYPE = TYPE_MAP.find(t => t.key === 'CLUB');
