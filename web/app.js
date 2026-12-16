@@ -18,6 +18,8 @@
     { key: 'ATTEST',     label: 'Аттестация',         color: '#C62828', keywords: ['аттест'] },
     { key: 'LEKTSIYA',   label: 'Лекция',             color: '#7B1FA2', keywords: ['лекция', 'лектор'] },
     { key: 'TURSECTION', label: 'Турсекция',          color: '#00897B', keywords: ['турсекц', 'секция'] },
+    { key: 'MASTERCLASS', label: 'Мастер-класс',       color: '#FF6D00', keywords: ['мастер-класс', 'мастер класс', 'мастеркласс'] },
+    { key: 'SEMINAR',     label: 'Семинар инструкторов-проводников', color: '#BDBDBD', keywords: ['семинар'] },
     { key: 'PROCH',      label: 'Прочее',             color: '#424242', keywords: [] },
   ];
   const DEFAULT_TYPE = TYPE_MAP.find(t => t.key === 'CLUB');
@@ -30,6 +32,8 @@
     ATTEST: './cards/card-attest.png',
     LEKTSIYA: './cards/card-lecture.png',
     TURSECTION: './cards/card-tursection.png',
+    MASTERCLASS: './cards/card-masterclass.png',
+    SEMINAR: './cards/card-seminar.png',
     PROCH: './cards/card-other.png',
   };
 
@@ -303,6 +307,9 @@
     const byLabel = TYPE_MAP.find(t => t.label.toLowerCase() === (typeText || '').trim().toLowerCase());
     if (byLabel) return byLabel;
     const t = (title || '').toLowerCase();
+    for (const type of [TYPE_MAP.find(x => x.key === 'MASTERCLASS'), TYPE_MAP.find(x => x.key === 'SEMINAR')]) {
+      for (const kw of type.keywords) if (t.includes(kw)) return type;
+    }
     for (const type of TYPE_MAP) {
       for (const kw of type.keywords) if (t.includes(kw)) return type;
     }
@@ -512,6 +519,7 @@
     const badge = node.querySelector('.type-badge');
     badge.textContent = ev.type.label;
     badge.style.background = ev.type.color;
+    badge.style.color = '#fff';
 
     const done = node.querySelector('.done-badge');
     done.hidden = !isPast;

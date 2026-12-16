@@ -1,6 +1,6 @@
 /* Simple service worker for Travin Calendar web app.
  * Caches app shell; network-first for CSV data. */
-const CACHE = 'travin-calendar-v48';
+const CACHE = 'travin-calendar-v49';
 const SHELL = [
   './',
   './index.html',
@@ -26,7 +26,9 @@ const SHELL = [
   './cards/card-attest.png',
   './cards/card-lecture.png',
   './cards/card-tursection.png',
-  './cards/card-other.png'
+  './cards/card-other.png',
+  './cards/card-masterclass.png',
+  './cards/card-seminar.png'
 ];
 
 self.addEventListener('install', (event) => {

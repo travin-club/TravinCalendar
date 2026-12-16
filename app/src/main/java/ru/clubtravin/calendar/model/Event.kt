@@ -5,7 +5,7 @@ import java.io.Serializable
 
 /**
  * Тип события: события клуба, водный/пешеходный/лыжный туризм, аттестация,
- * лекция, турсекция, прочее.
+ * лекция, турсекция, прочее, мастер-класс, семинар инструкторов-проводников.
  * Подпись (label) и цвет (colorRes) берутся из ресурсов приложения.
  */
 enum class EventType(val label: String, val colorRes: Int) : Serializable {
@@ -16,6 +16,8 @@ enum class EventType(val label: String, val colorRes: Int) : Serializable {
     ATTEST("Аттестация", R.color.type_attest),
     LEKTSIYA("Лекция", R.color.type_lektsiya),
     TURSECTION("Турсекция", R.color.type_tursection),
+    MASTERCLASS("Мастер-класс", R.color.type_masterclass),
+    SEMINAR("Семинар инструкторов-проводников", R.color.type_seminar),
     PROCH("Прочее", R.color.type_proch);
 
     companion object {
@@ -27,6 +29,8 @@ enum class EventType(val label: String, val colorRes: Int) : Serializable {
         fun byTitleKeywords(title: String): EventType? {
             val t = title.lowercase()
             return when {
+                t.contains("мастер-класс") || t.contains("мастер класс") || t.contains("мастеркласс") -> MASTERCLASS
+                t.contains("семинар") -> SEMINAR
                 t.contains("вод") || t.contains("протава") || t.contains("фото") || t.contains("дайв") -> VODA
                 t.contains("пеш") || t.contains("поход") || t.contains("экспедиц") || t.contains("трек") -> HIKING
                 t.contains("лыж") || t.contains("сноуборд") -> SKI

@@ -312,6 +312,10 @@ a { color: var(--primary); }
   .content { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: start; }
   .events-section { position: sticky; top: 88px; }
 }
+@media (max-width: 480px) {
+  .event-top { flex-wrap: wrap; }
+  .type-badge { white-space: normal; line-height: 1.25; }
+}
 @media (max-width: 420px) {
   .brand-title { font-size: .92rem; }
   .month-title { font-size: 1.22rem; }

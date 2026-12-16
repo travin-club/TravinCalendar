@@ -170,6 +170,8 @@ class RemindersActivity : ThemedActivity() {
             ru.clubtravin.calendar.model.EventType.ATTEST -> R.drawable.card_attest
             ru.clubtravin.calendar.model.EventType.LEKTSIYA -> R.drawable.card_lecture
             ru.clubtravin.calendar.model.EventType.TURSECTION -> R.drawable.card_tursection
+            ru.clubtravin.calendar.model.EventType.MASTERCLASS -> R.drawable.card_masterclass
+            ru.clubtravin.calendar.model.EventType.SEMINAR -> R.drawable.card_seminar
             ru.clubtravin.calendar.model.EventType.PROCH -> R.drawable.card_other
         }
 

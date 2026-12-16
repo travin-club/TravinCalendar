@@ -70,8 +70,8 @@ class EventAdapter(
         holder.eventBg.alpha = if (event.isPast) 0.55f else 0.92f
         holder.typeBadge.text = event.type.label
         holder.cardBody.background = null
-        // Текст бейджа — белый (заливки бейджей достаточно насыщенные для читаемости)
-        holder.typeBadge.setTextColor(ContextCompat.getColor(context, android.R.color.white))
+        // Текст бейджа — белый
+        holder.typeBadge.setTextColor(android.graphics.Color.WHITE)
         // Значок типа — скруглённая заливка цвета (как было в старом дизайне)
         holder.typeBadge.background = GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
@@ -151,6 +151,8 @@ class EventAdapter(
         ru.clubtravin.calendar.model.EventType.ATTEST -> R.drawable.card_attest
         ru.clubtravin.calendar.model.EventType.LEKTSIYA -> R.drawable.card_lecture
         ru.clubtravin.calendar.model.EventType.TURSECTION -> R.drawable.card_tursection
+        ru.clubtravin.calendar.model.EventType.MASTERCLASS -> R.drawable.card_masterclass
+        ru.clubtravin.calendar.model.EventType.SEMINAR -> R.drawable.card_seminar
         ru.clubtravin.calendar.model.EventType.PROCH -> R.drawable.card_other
     }
 
