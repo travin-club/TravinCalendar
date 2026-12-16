@@ -9,7 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import ru.clubtravin.calendar.R
 
-/** Экран «О приложении» (доступен из Настроек). */
+/** Экран «Настройки» (доступен из меню). */
 class AboutActivity : ThemedActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,19 +38,6 @@ class AboutActivity : ThemedActivity() {
             ru.clubtravin.calendar.api.UpdateChecker.checkManual(this) { info ->
                 ru.clubtravin.calendar.api.UpdateChecker.showUpdateDialog(this, info)
             }
-        }
-
-        val webVersionText = findViewById<TextView>(R.id.webVersionText)
-        webVersionText.text = "Web-версия для iPhone и других устройств"
-        webVersionText.paintFlags = webVersionText.paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
-        webVersionText.isClickable = true
-        webVersionText.setOnClickListener {
-            startActivity(
-                android.content.Intent(
-                    android.content.Intent.ACTION_VIEW,
-                    android.net.Uri.parse("https://travin-club.github.io/")
-                )
-            )
         }
 
         setupThemeSelector()

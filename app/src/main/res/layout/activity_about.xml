@@ -72,18 +72,6 @@
             android:padding="16dp">
 
             <TextView
-                android:id="@+id/webVersionText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:shadowColor="?attr/appTextShadow"
-                android:shadowDx="0"
-                android:shadowDy="1"
-                android:shadowRadius="4"
-                android:text="Web-версия для iPhone и других устройств: нажмите сюда"
-                android:textColor="?attr/appLink"
-                android:textSize="15sp" />
-
-            <TextView
                 android:id="@+id/appVersion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

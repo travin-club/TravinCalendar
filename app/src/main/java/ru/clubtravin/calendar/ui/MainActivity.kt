@@ -112,6 +112,15 @@ class MainActivity : ThemedActivity() {
             menuOverlay.visibility = android.view.View.GONE
             startActivity(AboutActivity.intent(this))
         }
+        findViewById<TextView>(R.id.menuItemWeb).setOnClickListener {
+            menuOverlay.visibility = android.view.View.GONE
+            startActivity(
+                android.content.Intent(
+                    android.content.Intent.ACTION_VIEW,
+                    android.net.Uri.parse("https://travin-club.github.io/")
+                )
+            )
+        }
 
         swipeRefresh = findViewById(R.id.swipeRefresh)
         eventsList = findViewById(R.id.eventsList)
